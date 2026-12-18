@@ -1,0 +1,868 @@
+<title>Atlas des styles web</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233A5BFF'/%3E%3Cpath d='M9.2 24.5 16 7.5l6.8 17' fill='none' stroke='white' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='11.6' y='17.2' width='2.6' height='2.6' rx='.6' fill='%23FF5A5F'/%3E%3Crect x='14.7' y='17.2' width='2.6' height='2.6' rx='.6' fill='%23FFC233'/%3E%3Crect x='17.8' y='17.2' width='2.6' height='2.6' rx='.6' fill='%232EE59D'/%3E%3C/svg%3E">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout : en-tête d'atlas, barre de filtres collante, grille de fiches avec aperçu live au-dessus des métadonnées */
+:root{
+  --bg:#F4F5F7; --card:#FFFFFF; --ink:#14161A; --muted:#5F6672; --line:#DADDE3; --soft:#EBEDF1;
+  --accent:#3A5BFF; --accent-ink:#FFFFFF;
+  --f-display:"Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1114; --card:#171A1F; --ink:#ECEEF2; --muted:#9AA1AD; --line:#2A2F37; --soft:#20242B;
+  --accent:#7C93FF; --accent-ink:#0F1114; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0F1114; --card:#171A1F; --ink:#ECEEF2; --muted:#9AA1AD; --line:#2A2F37; --soft:#20242B;
+  --accent:#7C93FF; --accent-ink:#0F1114; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 64px}
+.wrap{max-width:1320px;margin:0 auto}
+.brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;color:var(--ink);text-decoration:none}
+.brand .mark{width:36px;height:36px;flex:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover .mark{transform:rotate(-8deg) scale(1.06)}
+.brand b{font-family:var(--f-display);font-weight:800;font-size:21px;letter-spacing:-.03em;line-height:1}
+.brand small{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.06em;border-left:1px solid var(--line);padding-left:10px;line-height:1}
+header.hero{padding-block:48px 28px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(40px,6.4vw,84px);line-height:.95;letter-spacing:-.035em;margin:10px 0 0;text-wrap:balance}
+h1 .count{color:var(--accent)}
+.intro{color:var(--muted);max-width:52ch;margin:0}
+.intro b{color:var(--ink);font-weight:600}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.search{flex:1 1 220px;min-width:0;max-width:340px;position:relative}
+.search input{width:100%;font:inherit;font-size:14px;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 13px var(--f-body);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip span{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed="true"] span{color:inherit;opacity:.7}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fam{margin-top:40px}
+.fam-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.fam-h h2{font-family:var(--f-display);font-weight:700;font-size:28px;letter-spacing:-.02em;margin:0}
+.fam-h p{margin:0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.prev{position:relative;height:250px;overflow:hidden;border-bottom:1px solid var(--line);background:var(--soft)}
+.prev iframe{position:absolute;top:0;left:0;width:166.667%;height:166.667%;border:0;transform:scale(.6);transform-origin:0 0;pointer-events:none;background:#fff}
+.prev button{position:absolute;inset:0;width:100%;background:transparent;border:0;cursor:zoom-in}
+.prev button:focus-visible{outline-offset:-3px}
+.body{padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.04em}
+.card h3{font-family:var(--f-display);font-weight:700;font-size:21px;letter-spacing:-.015em;margin:0;line-height:1.15}
+.en{font-family:var(--f-mono);font-size:12px;color:var(--accent);margin-top:-6px}
+.desc{margin:0;font-size:14px;color:var(--ink)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px}
+dt{color:var(--muted)} dd{margin:0;min-width:0}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);cursor:copy;padding:0}
+.keys{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);background:var(--soft);border-radius:8px;padding:8px 10px;line-height:1.5}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.btn{font:500 13px var(--f-body);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 11px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.empty{padding:48px 0;color:var(--muted);text-align:center}
+dialog{border:0;padding:0;width:min(1200px,96vw);height:min(820px,90vh);border-radius:14px;background:var(--card);color:var(--ink);overflow:hidden}
+dialog::backdrop{background:rgba(10,12,16,.6)}
+.dlg{display:flex;flex-direction:column;height:100%}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dlg-h strong{font-family:var(--f-display);font-size:18px}
+.dlg-h .acts{margin:0;padding:0}
+.sizes button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.stage{flex:1;background:var(--soft);display:flex;justify-content:center;overflow:auto}
+.stage iframe{border:0;width:100%;height:100%;background:#fff;transition:width .2s}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer a{color:var(--muted)}
+@media (max-width:760px){header.hero{grid-template-columns:1fr;padding-top:28px;gap:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <a class="brand" href="#top" aria-label="Atlas, retour en haut"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M9.2 24.5 16 7.5l6.8 17" fill="none" stroke="var(--accent-ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="11.6" y="17.2" width="2.6" height="2.6" rx=".6" fill="#FF5A5F"/><rect x="14.7" y="17.2" width="2.6" height="2.6" rx=".6" fill="#FFC233"/><rect x="17.8" y="17.2" width="2.6" height="2.6" rx=".6" fill="#2EE59D"/></svg><b>Atlas</b><small>par Benross</small></a>
+      <div class="eyebrow">Référence de design · Décembre 2026</div>
+      <h1>Atlas des <span class="count" id="n">38</span> styles web</h1>
+    </div>
+    <p class="intro">Chaque fiche montre un <b>exemple HTML live</b>, la palette, les polices et les <b>mots-clés anglais</b> à utiliser pour chercher des références ou décrire le style à une IA. Cliquez sur un aperçu pour l'ouvrir en grand, puis copiez le HTML pour partir de là.</p>
+  </header>
+
+  <div class="bar" role="search">
+    <label class="search"><span hidden>Rechercher un style</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Rechercher : verre, rétro, néon…" autocomplete="off">
+    </label>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <main id="list"></main>
+
+  <footer>
+    Sources consultées pour la sélection : <a href="https://trends.daisyui.com/ui-design-trends-2026/" target="_blank" rel="noopener">daisyUI, 18 UI design trends for 2026</a> ·
+    <a href="https://setproduct.com/blog/retro-brutalist-ui-design-2026" target="_blank" rel="noopener">Setproduct, Retro, brutalist and Y2K UI</a> ·
+    <a href="https://www.designrush.com/trends/web-design-trends" target="_blank" rel="noopener">DesignRush, Web design trends 2026</a> ·
+    <a href="https://webflow.com/blog/y2k-aesthetic" target="_blank" rel="noopener">Webflow, Y2K aesthetic</a> ·
+    <a href="https://uxplanet.org/50-design-styles-every-designer-should-know-for-better-prompting-56c09d55db62" target="_blank" rel="noopener">UX Planet, 50 design styles</a>.
+    Les exemples sont des démonstrations fictives écrites pour cet atlas.
+  </footer>
+</div>
+
+<dialog id="dlg" aria-label="Aperçu en grand">
+  <div class="dlg">
+    <div class="dlg-h">
+      <strong id="dlgT"></strong>
+      <div class="acts">
+        <div class="acts sizes" role="group" aria-label="Largeur">
+          <button class="btn" data-w="100%" aria-pressed="true">Bureau</button>
+          <button class="btn" data-w="768px" aria-pressed="false">Tablette</button>
+          <button class="btn" data-w="390px" aria-pressed="false">Mobile</button>
+        </div>
+        <button class="btn" id="dlgCopy">Copier le HTML</button>
+        <button class="btn pri" id="dlgClose">Fermer</button>
+      </div>
+    </div>
+    <div class="stage"><iframe id="dlgF" title="Aperçu du style"></iframe></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const FAMS = [
+  ["min","Minimal & fonctionnel","Clarté, grille, lisibilité. La base de la plupart des applications."],
+  ["bold","Audacieux & expressif","Pour se démarquer : contrastes forts, typographie qui crie, règles cassées."],
+  ["depth","Profondeur & matière","Verre, relief, argile, objets 3D : l'interface comme matériau."],
+  ["retro","Rétro & nostalgie","Des années 1920 à 2010, chaque époque a son langage visuel."],
+  ["org","Organique & atmosphère","Lumière, formes douces, traces de la main."]
+];
+
+const S = [
+/* ───────────── MINIMAL & FONCTIONNEL ───────────── */
+{id:"swiss",fam:"min",name:"Style suisse",en:"Swiss / International Typographic Style",era:"1950–60 · Zurich, Bâle",
+desc:"Grille stricte, sans-serif, alignement à gauche, une seule couleur forte. La typographie fait la mise en page.",
+use:"Portfolios, agences, sites culturels, rapports",avoid:"Produits qui doivent paraître chaleureux ou ludiques",
+keys:"swiss design, international typographic style, strict grid, helvetica, flush left, asymmetric layout, red accent",
+colors:["#FFFFFF","#111111","#E30613","#D9D9D9"],fonts:"Inter, Helvetica Neue, Neue Haas Grotesk",
+gf:"family=Inter:wght@400;600;800",
+css:`body{font-family:Inter,Helvetica,sans-serif;background:#fff;color:#111;padding:28px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:6px solid #111;padding-top:12px;max-width:980px}
+.n{font-size:12px;font-weight:600}
+h1{grid-column:1/-1;font-size:clamp(44px,9vw,116px);font-weight:800;letter-spacing:-.05em;line-height:.86;margin:18px 0 10px}
+.r{color:#E30613}p{grid-column:span 2;font-size:14px;line-height:1.45}
+.c{background:#E30613;aspect-ratio:1}.k{background:#111;border-radius:50%;aspect-ratio:1}
+@media(max-width:520px){p{grid-column:1/-1}}`,
+body:`<div class="g"><span class="n">01</span><span class="n">Zürich</span><span class="n">Typographie</span><span class="n">1957</span>
+<h1>Ordre.<br><span class="r">Grille.</span><br>Clarté.</h1>
+<p>Le style international : une grille stricte, une typographie sans empattement, un alignement à gauche et une seule couleur forte. Rien n'est décoratif, tout est structure.</p><div class="c"></div><div class="k"></div></div>`},
+
+{id:"minimal",fam:"min",name:"Minimalisme",en:"Minimalism / Ultra-minimal",era:"2010 → aujourd'hui",
+desc:"Très peu d'éléments, beaucoup d'espace vide, une hiérarchie portée par la taille et le gris. Le vide est le sujet.",
+use:"Apps de productivité, journaling, marques premium",avoid:"Contenus denses, tableaux de bord chargés",
+keys:"minimalist, generous whitespace, muted grey, thin typography, single CTA, calm, less is more",
+colors:["#FAFAFA","#1A1A1A","#777777","#E6E6E6"],fonts:"Manrope, Inter, SF Pro",
+gf:"family=Manrope:wght@400;500;600",
+css:`body{font-family:Manrope,sans-serif;background:#FAFAFA;color:#1A1A1A;padding:40px 36px;display:flex;flex-direction:column;gap:44px;min-height:100vh}
+nav{display:flex;justify-content:space-between;font-size:13px;color:#888}nav b{color:#1A1A1A;font-weight:600}
+h1{font-weight:500;font-size:clamp(30px,5vw,56px);letter-spacing:-.03em;line-height:1.08;max-width:14ch}
+p{color:#777;max-width:40ch;font-size:15px;line-height:1.7}
+a{align-self:flex-start;border-bottom:1px solid #1A1A1A;padding-bottom:4px;text-decoration:none;font-size:14px}`,
+body:`<nav><b>Calme</b><span>Journal&nbsp;&nbsp;·&nbsp;&nbsp;Profil</span></nav><h1>Moins de choses, mieux choisies.</h1>
+<p>Le minimalisme retire tout ce qui ne sert pas. L'espace vide devient l'élément principal de la composition et guide le regard vers l'essentiel.</p><a href="#">Commencer →</a>`},
+
+{id:"flat",fam:"min",name:"Flat design",en:"Flat Design / Flat UI",era:"2012–2016",
+desc:"Aplats de couleurs vives, aucune ombre ni dégradé, icônes simplifiées. La réaction directe au skeuomorphisme.",
+use:"Applications grand public, infographies, icônes",avoid:"Interfaces où les boutons doivent paraître cliquables sans ambiguïté",
+keys:"flat design, flat UI colors, solid colors, no shadows, no gradients, simple icons, 2D",
+colors:["#3498DB","#E74C3C","#2ECC71","#F1C40F","#9B59B6"],fonts:"Poppins, Montserrat, Open Sans",
+gf:"family=Poppins:wght@500;700",
+css:`body{font-family:Poppins,sans-serif;background:#3498DB;color:#fff;padding:28px;min-height:100vh}
+.w{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:720px}
+h1{grid-column:1/-1;font-size:clamp(28px,5vw,48px);font-weight:700;line-height:1.1;margin-bottom:6px}
+.t{border-radius:6px;padding:18px;font-weight:500;font-size:14px}.t b{display:block;font-size:30px;font-weight:700}
+.i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);margin-bottom:10px}`,
+body:`<div class="w"><h1>Des aplats, zéro ombre.</h1>
+<div class="t" style="background:#E74C3C"><div class="i"></div><b>12</b>Messages</div>
+<div class="t" style="background:#2ECC71"><div class="i"></div><b>4</b>Tâches</div>
+<div class="t" style="background:#F1C40F;color:#5B4500"><div class="i"></div><b>230</b>Photos</div>
+<div class="t" style="background:#9B59B6"><div class="i"></div><b>3</b>Rendez-vous</div></div>`},
+
+{id:"material",fam:"min",name:"Material Design",en:"Material Design 3 / Material You",era:"2014 → aujourd'hui · Google",
+desc:"Surfaces en couches avec élévation, couleurs tonales générées, puces, bouton flottant. Un système complet, pas seulement un look.",
+use:"Apps Android, back-offices, outils internes",avoid:"Marques qui veulent une identité très singulière",
+keys:"material design 3, material you, tonal palette, elevation, FAB, chips, dynamic color, roboto",
+colors:["#FEF7FF","#6750A4","#EADDFF","#21005D","#1D1B20"],fonts:"Roboto, Roboto Flex, Google Sans",
+gf:"family=Roboto:wght@400;500",
+css:`body{font-family:Roboto,sans-serif;background:#FEF7FF;color:#1D1B20;min-height:100vh}
+header{background:#6750A4;color:#fff;padding:16px 20px;font-size:20px;font-weight:500;box-shadow:0 2px 4px rgba(0,0,0,.2);display:flex;gap:20px}
+main{padding:20px;display:grid;gap:14px;max-width:540px}
+.card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.2),0 1px 1px rgba(0,0,0,.14)}
+.ov{font-size:12px;color:#49454F;letter-spacing:.5px}h3{font-weight:400;font-size:22px;margin:6px 0 12px}
+.chip{display:inline-block;background:#EADDFF;color:#21005D;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:500;margin-right:6px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.btn{background:#6750A4;color:#fff;border:0;border-radius:20px;padding:10px 24px;font:500 14px Roboto,sans-serif}
+.fab{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:16px;background:#EADDFF;color:#21005D;font-size:28px;display:grid;place-items:center;box-shadow:0 3px 6px rgba(0,0,0,.25)}`,
+body:`<header><span>☰</span><span>Boîte de réception</span></header><main>
+<div class="card"><div class="ov">AUJOURD'HUI</div><h3>Réunion produit à 14 h</h3><span class="chip">Travail</span><span class="chip">Important</span></div>
+<div class="card row"><span>Synchroniser le compte</span><button class="btn">Activer</button></div></main><div class="fab">+</div>`},
+
+{id:"bento",fam:"min",name:"Grille bento",en:"Bento Grid",era:"2022 → aujourd'hui",
+desc:"Des tuiles arrondies de tailles différentes, chacune avec une seule info, comme les compartiments d'une boîte à repas japonaise.",
+use:"Pages de fonctionnalités, tableaux de bord perso, profils",avoid:"Contenus linéaires longs (articles, docs)",
+keys:"bento grid, modular tiles, rounded cards, varied sizes, dashboard, apple keynote style, feature grid",
+colors:["#F2F2F0","#FFFFFF","#161616","#FF6B35","#D7F0DD"],fonts:"Geist, Inter, SF Pro Display",
+gf:"family=Geist:wght@400;600",
+css:`body{font-family:Geist,Inter,sans-serif;background:#F2F2F0;color:#161616;padding:18px;min-height:100vh}
+.b{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:96px;gap:10px;max-width:840px;margin:auto}
+.t{background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.big{grid-column:span 2;grid-row:span 2;background:#161616;color:#fff}.big h2{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.w{grid-column:span 2}.s{font-size:12px;opacity:.6}.v{font-size:28px;font-weight:600;letter-spacing:-.03em}
+.o{background:#FF6B35;color:#fff}.g{background:#D7F0DD}
+.bar{height:8px;border-radius:9px;background:#fff}.bar i{display:block;height:100%;width:78%;border-radius:9px;background:#2F8F4E}
+@media(max-width:560px){.b{grid-template-columns:repeat(2,1fr)}}`,
+body:`<div class="b"><div class="t big"><span class="s">Votre semaine</span><h2>Tout au même endroit, rangé par boîtes.</h2></div>
+<div class="t"><span class="s">Pas</span><span class="v">8 412</span></div><div class="t o"><span class="s">Série</span><span class="v">21 j</span></div>
+<div class="t w g"><span class="s">Sommeil · 7 h 42</span><div class="bar"><i></i></div></div>
+<div class="t"><span class="s">Eau</span><span class="v">1,8 L</span></div><div class="t"><span class="s">Humeur</span><span class="v">Calme</span></div>
+<div class="t w"><span class="s">Prochain entraînement</span><span class="v">Demain 7 h</span></div></div>`},
+
+{id:"beige",fam:"min",name:"Beige millénial",en:"Millennial Beige / Warm Minimal",era:"2020 → aujourd'hui",
+desc:"Sable, crème, taupe, contrastes doux et formes en arche. Un minimalisme chaud et apaisant.",
+use:"Bien-être, déco, cosmétique, hôtellerie",avoid:"Tech, finance, tout ce qui doit paraître énergique",
+keys:"millennial beige, warm neutrals, sand taupe cream, soft contrast, arch shapes, serif headline, calm luxury",
+colors:["#EFE8DD","#D9CBB8","#A89580","#7A6C5E","#3D352E"],fonts:"DM Serif Display, DM Sans",
+gf:"family=DM+Serif+Display&family=DM+Sans:wght@400;500",
+css:`body{font-family:"DM Sans",sans-serif;background:#EFE8DD;color:#3D352E;padding:32px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;min-height:100vh}
+small{letter-spacing:.2em;font-size:11px;text-transform:uppercase;color:#7A6C5E}
+h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(32px,5vw,58px);line-height:1.04;margin-top:10px}
+p{color:#7A6C5E;line-height:1.65;margin:14px 0 24px;font-size:15px;max-width:38ch}
+.btn{background:#3D352E;color:#EFE8DD;border-radius:999px;padding:12px 22px;display:inline-block;font-size:14px}
+.img{aspect-ratio:3/4;border-radius:400px 400px 16px 16px;background:linear-gradient(160deg,#D9CBB8,#A89580);max-height:420px}
+@media(max-width:560px){body{grid-template-columns:1fr}.img{max-height:200px}}`,
+body:`<div><small>Rituel du soir</small><h1>Une routine douce pour ralentir.</h1>
+<p>Tons sable, crème et taupe, contrastes faibles, formes arrondies : un style calme pour le bien-être et la maison.</p><span class="btn">Découvrir la collection</span></div><div class="img"></div>`},
+
+{id:"techedit",fam:"min",name:"Éditorial technique",en:"Technical Editorial / Blueprint Editorial",era:"2023 → aujourd'hui",
+desc:"Titre serif contrasté, étiquettes monospace, illustration isométrique annotée sur grille de points. Le style de votre capture.",
+use:"Guides, documentation produit, landing de dev tools",avoid:"Apps très ludiques ou destinées aux enfants",
+keys:"editorial tech, blueprint aesthetic, isometric line illustration, annotated diagram, serif display + monospace labels, dot grid, single accent",
+colors:["#F7F3EC","#1E1A16","#E8590C","#C2410C","#5C544B"],fonts:"Instrument Serif, Inter, JetBrains Mono",
+gf:"family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500",
+css:`body{font-family:Inter,sans-serif;background:#F7F3EC;color:#1E1A16;padding:32px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;min-height:100vh}
+.eb{font:500 11px "JetBrains Mono",monospace;letter-spacing:.18em;display:flex;gap:10px;align-items:center}.eb:before{content:"";width:24px;height:2px;background:#E8590C}
+h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(40px,6.4vw,80px);line-height:.94;letter-spacing:-.02em;margin:16px 0}
+h1 em{color:#C2410C}p{color:#5C544B;font-size:15px;line-height:1.6;max-width:38ch}
+.btn{display:inline-flex;gap:10px;background:#1E1A16;color:#F7F3EC;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:600;margin-top:22px}
+.fig{background-image:radial-gradient(#1E1A1630 1px,transparent 1px);background-size:14px 14px;aspect-ratio:1;max-height:420px}
+svg{width:100%;height:100%}text{font:500 9px "JetBrains Mono",monospace;fill:#1E1A16}
+@media(max-width:560px){body{grid-template-columns:1fr}.fig{max-height:220px;margin:auto}}`,
+body:`<div><div class="eb">GUIDE PRATIQUE</div><h1>Comprendre,<br><em>pas à pas.</em></h1><p>Un titre serif, des repères en monospace, une illustration technique annotée. L'élégance d'une revue et la précision d'un plan.</p><span class="btn">Commencer le parcours →</span></div>
+<div class="fig"><svg viewBox="0 0 200 200"><g stroke="#1E1A16" stroke-width="1.6" stroke-linejoin="round"><polygon points="100,50 150,75 100,100 50,75" fill="#FB8B4B"/><polygon points="50,75 100,100 100,155 50,130" fill="#E8590C"/><polygon points="100,100 150,75 150,130 100,155" fill="#C2410C"/><polygon points="80,60 130,85 130,92 80,67" fill="#F7F3EC"/></g>
+<g stroke="#1E1A16" stroke-width="1" fill="none" stroke-dasharray="3 3"><polyline points="150,75 172,50 192,50"/><polyline points="50,130 30,160 10,160"/><line x1="100" y1="155" x2="100" y2="190"/></g>
+<circle cx="150" cy="75" r="3" fill="#E8590C" stroke="#1E1A16"/><circle cx="50" cy="130" r="3" fill="#E8590C" stroke="#1E1A16"/><text x="176" y="45">01</text><text x="10" y="174">02</text></svg></div>`},
+
+/* ───────────── AUDACIEUX & EXPRESSIF ───────────── */
+{id:"neubrutal",fam:"bold",name:"Néo-brutalisme",en:"Neubrutalism / Neo-brutalism",era:"2021 → aujourd'hui",
+desc:"Bordures noires épaisses, ombres dures sans flou, couleurs saturées, typo grasse. Brut mais organisé et très lisible.",
+use:"SaaS jeunes, outils créatifs, landing pages qui veulent se démarquer",avoid:"Banque, santé, public âgé",
+keys:"neubrutalism, thick black borders, hard offset shadow, no blur, bold saturated colors, chunky buttons, gumroad style",
+colors:["#FFF6E0","#FFDE59","#FF90E8","#90A8ED","#000000"],fonts:"Space Grotesk, Archivo, Lexend Mega",
+gf:"family=Space+Grotesk:wght@500;700",
+css:`body{font-family:"Space Grotesk",sans-serif;background:#FFF6E0;color:#000;padding:26px;min-height:100vh}
+.card{border:3px solid #000;box-shadow:7px 7px 0 #000;background:#FFDE59;padding:24px;border-radius:8px;max-width:620px}
+.tag{display:inline-block;border:2px solid #000;background:#90A8ED;padding:2px 10px;font-weight:700;font-size:12px;border-radius:999px;transform:rotate(-3deg)}
+h1{font-size:clamp(30px,5vw,54px);font-weight:700;line-height:1;letter-spacing:-.02em;margin:14px 0}p{font-weight:500;margin-bottom:18px;max-width:42ch}
+.btn{display:inline-block;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:10px 18px;font-weight:700;background:#FF90E8;margin:0 10px 6px 0;transition:.1s;cursor:pointer}
+.btn:hover{transform:translate(4px,4px);box-shadow:0 0 0 #000}.btn.w{background:#fff}
+.row{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}.mini{border:3px solid #000;box-shadow:4px 4px 0 #000;background:#fff;padding:12px 16px;font-weight:700}`,
+body:`<div class="card"><span class="tag">NOUVEAU</span><h1>Bordures épaisses. Ombres dures. Zéro excuse.</h1><p>Le néo-brutalisme garde la structure d'une interface moderne mais assume un rendu brut et franc.</p><span class="btn">Essayer gratuitement</span><span class="btn w">Voir le code</span></div>
+<div class="row"><div class="mini">✓ 12 tâches</div><div class="mini" style="background:#90A8ED">★ 4,9 / 5</div><div class="mini" style="background:#FF90E8">↗ +38 %</div></div>`},
+
+{id:"brutal",fam:"bold",name:"Brutalisme web",en:"Web Brutalism / Raw HTML",era:"2014 → aujourd'hui",
+desc:"Le HTML par défaut assumé : Times, liens bleus soulignés, tableaux bruts, aucune décoration. Anti-esthétique volontaire.",
+use:"Sites d'artistes, blogs perso, manifestes, archives",avoid:"Tout produit commercial grand public",
+keys:"web brutalism, raw HTML, default browser styles, times new roman, blue underlined links, no CSS look, anti-design",
+colors:["#FFFFFF","#000000","#0000EE","#551A8B"],fonts:"Times New Roman, Courier New, Arial",
+gf:"",
+css:`body{font-family:"Times New Roman",Times,serif;background:#fff;color:#000;padding:12px;font-size:16px;line-height:1.35}
+h1{font-size:clamp(40px,8vw,100px);font-weight:400;line-height:.9;text-transform:uppercase;margin:8px 0}
+a{color:#0000EE}a:visited{color:#551A8B}hr{border:0;border-top:2px solid #000;margin:10px 0}
+table{border-collapse:collapse;font-family:"Courier New",monospace;font-size:13px;width:100%}td{border:1px solid #000;padding:4px 6px}
+.m{background:#000;color:#fff;font-family:monospace;padding:2px 6px}`,
+body:`<span class="m">INDEX.HTML</span><h1>Rien de plus<br>que le web.</h1><hr>
+<p>Pas de dégradé, pas d'arrondi, pas d'ombre. Le HTML par défaut, assumé comme <a href="#">une page de 1996</a>. <a href="#">[À propos]</a> <a href="#">[Archives]</a> <a href="#">[Contact]</a></p><hr>
+<table><tr><td>2026-12-18</td><td>Nouvelle entrée</td><td>4 Ko</td></tr><tr><td>2026-12-02</td><td>Notes de travail</td><td>12 Ko</td></tr><tr><td>2026-11-19</td><td>Liens en vrac</td><td>2 Ko</td></tr></table>`},
+
+{id:"memphis",fam:"bold",name:"Memphis",en:"Memphis Design",era:"1981–1987 · Milan",
+desc:"Formes géométriques, zigzags, pois et couleurs pop qui s'entrechoquent. Joyeux, bruyant, très années 80.",
+use:"Événements, marques jeunes, illustrations éditoriales",avoid:"Interfaces de travail denses",
+keys:"memphis design, 80s geometric shapes, squiggles, polka dots, confetti, bold pop colors, playful",
+colors:["#FFF8E7","#FF4F79","#3DB8F5","#FFC93C","#1B1B1B"],fonts:"Rubik, Righteous, Bungee",
+gf:"family=Rubik:wght@400;800",
+css:`body{font-family:Rubik,sans-serif;background:#FFF8E7;color:#1B1B1B;padding:30px;position:relative;overflow:hidden;min-height:100vh}
+.s{position:absolute}.dots{width:150px;height:110px;right:24px;top:20px;background-image:radial-gradient(#1B1B1B 2.5px,transparent 3px);background-size:16px 16px}
+.tri{width:110px;height:95px;background:#FF4F79;clip-path:polygon(50% 0,100% 100%,0 100%);left:62%;bottom:30px;transform:rotate(14deg)}
+.ci{width:90px;height:90px;border-radius:50%;background:#3DB8F5;right:-20px;bottom:110px;border:3px solid #1B1B1B}
+.sq{left:20px;bottom:24px}
+.card{position:relative;z-index:2;background:#fff;border:3px solid #1B1B1B;box-shadow:9px 9px 0 #3DB8F5;padding:24px;max-width:440px}
+h1{font-weight:800;font-size:clamp(28px,4.5vw,46px);line-height:1.02}p{margin:12px 0 18px}
+.btn{display:inline-block;background:#FF4F79;color:#fff;font-weight:800;padding:10px 20px;border:3px solid #1B1B1B;border-radius:999px}`,
+body:`<div class="s dots"></div><div class="s tri"></div><div class="s ci"></div>
+<svg class="s sq" width="170" height="40" viewBox="0 0 170 40"><path d="M5 20 Q25 0 45 20 T85 20 T125 20 T165 20" stroke="#FFC93C" stroke-width="9" fill="none" stroke-linecap="round"/></svg>
+<div class="card"><h1>Années 80, Milan, et beaucoup de formes.</h1><p>Pois, triangles, gribouillis et couleurs qui se contredisent : Memphis refuse le sérieux.</p><span class="btn">Faire la fête</span></div>`},
+
+{id:"maximal",fam:"bold",name:"Maximalisme",en:"Maximalism / Dopamine Design",era:"2021 → aujourd'hui",
+desc:"Plus, c'est plus : motifs superposés, cadres multiples, couleurs saturées, typo d'affiche. Abondance assumée.",
+use:"Mode, musique, festivals, marques à forte personnalité",avoid:"Outils où l'utilisateur doit se concentrer",
+keys:"maximalism, dopamine design, layered patterns, clashing saturated colors, ornate frames, poster typography, more is more",
+colors:["#2B0A3D","#B5179E","#F72585","#F2B705","#4CC9F0"],fonts:"Abril Fatface, Work Sans",
+gf:"family=Abril+Fatface&family=Work+Sans:wght@400;700",
+css:`body{font-family:"Work Sans",sans-serif;background:#2B0A3D;background-image:repeating-linear-gradient(45deg,#3A1052 0 12px,#2B0A3D 12px 24px);color:#FFE8D6;padding:34px;min-height:100vh}
+.f{border:6px double #F2B705;padding:24px;background:#B5179E;box-shadow:0 0 0 10px #2B0A3D,0 0 0 14px #F72585,18px 18px 0 14px #4CC9F0;max-width:600px}
+.e{font-weight:700;letter-spacing:.2em;font-size:12px;text-transform:uppercase;color:#4CC9F0}
+h1{font-family:"Abril Fatface",serif;font-weight:400;font-size:clamp(36px,6vw,72px);line-height:.95;color:#F2B705;text-shadow:4px 4px 0 #3A0CA3;margin:10px 0}
+p{font-size:15px;line-height:1.5;margin-bottom:12px}.p{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;margin:4px 4px 0 0;color:#2B0A3D}`,
+body:`<div class="f"><div class="e">★ Plus, c'est plus ★</div><h1>Couleurs. Motifs. Tout, partout.</h1><p>Le maximalisme empile les textures, les cadres et les couleurs saturées pour créer une impression d'abondance.</p>
+<span class="p" style="background:#F2B705">Billetterie</span><span class="p" style="background:#4CC9F0">Programme</span><span class="p" style="background:#FFE8D6">Artistes</span></div>`},
+
+{id:"kinetic",fam:"bold",name:"Typographie cinétique",en:"Kinetic Typography / Big Type",era:"2019 → aujourd'hui",
+desc:"Le texte devient l'image : lettres géantes, bandeaux défilants, contours et pleins qui alternent.",
+use:"Agences, portfolios, lancements, sites événementiels",avoid:"Lecture longue, accessibilité au mouvement (prévoir un arrêt)",
+keys:"kinetic typography, oversized type, scrolling marquee, outlined text, condensed display font, motion type",
+colors:["#0E0E0E","#F4F4F4","#FF3D00","#999999"],fonts:"Anton, Bebas Neue, Archivo Black",
+gf:"family=Anton&family=Inter:wght@400",
+css:`body{font-family:Anton,sans-serif;background:#0E0E0E;color:#F4F4F4;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:20px 0}
+.l{white-space:nowrap;font-size:clamp(54px,11vw,130px);line-height:.95;text-transform:uppercase;display:flex;width:max-content;animation:m 16s linear infinite}
+.l span{padding-right:.35em}.l.r{animation-direction:reverse;-webkit-text-stroke:2px #F4F4F4;color:transparent}.l.a{color:#FF3D00;animation-duration:22s}
+@keyframes m{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.l{animation:none}}
+.cap{font-family:Inter,sans-serif;font-size:13px;color:#999;padding:14px 22px 0}`,
+body:`<div class="l"><span>Le texte bouge —</span><span>Le texte bouge —</span><span>Le texte bouge —</span><span>Le texte bouge —</span></div>
+<div class="l r"><span>Grand · Gras · Vivant ·</span><span>Grand · Gras · Vivant ·</span><span>Grand · Gras · Vivant ·</span></div>
+<div class="l a"><span>Lancement 2027 ✺</span><span>Lancement 2027 ✺</span><span>Lancement 2027 ✺</span><span>Lancement 2027 ✺</span></div>
+<p class="cap">La typographie cinétique transforme les mots en mouvement. Pensez à couper l'animation si l'utilisateur la désactive.</p>`},
+
+{id:"anti",fam:"bold",name:"Anti-design",en:"Anti-design / Deconstructed",era:"2018 → aujourd'hui",
+desc:"Polices mélangées, éléments qui se chevauchent, rotations, couleurs qui jurent. La grille est cassée exprès.",
+use:"Mode, art, musique expérimentale, magazines indé",avoid:"Formulaires, e-commerce, tout parcours critique",
+keys:"anti-design, deconstructed layout, mixed typefaces, overlapping elements, rotated stickers, clashing colors, ugly-cool",
+colors:["#E4E4E4","#000000","#0047FF","#FF2EB5","#C6FF00"],fonts:"Bodoni Moda, Rubik Mono One, Courier Prime",
+gf:"family=Bodoni+Moda:ital,wght@1,700&family=Rubik+Mono+One&family=Courier+Prime",
+css:`body{background:#E4E4E4;color:#000;padding:22px;min-height:100vh;position:relative;overflow:hidden;font-family:"Courier Prime",monospace}
+.c{position:absolute;right:30px;top:24px;width:170px;height:170px;background:#C6FF00;border-radius:50%;mix-blend-mode:multiply}
+.a{font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(56px,11vw,130px);line-height:.8;position:relative}
+.b{font-family:"Rubik Mono One",sans-serif;background:#0047FF;color:#FF2EB5;display:inline-block;padding:4px 12px;transform:rotate(-6deg);font-size:clamp(20px,4vw,40px);margin:-8px 0 0 40px;position:relative}
+.d{border:1px dashed #000;padding:10px;max-width:270px;margin:28px 0 0 auto;transform:rotate(2deg);background:#fff;font-size:12px;position:relative}
+.x{font-family:Times,serif;text-decoration:underline;font-size:22px;color:#FF2EB5;display:inline-block;margin-top:14px;transform:rotate(-2deg)}`,
+body:`<div class="c"></div><div class="a">Règles ?</div><div class="b">AUCUNE</div>
+<div class="d">L'anti-design casse volontairement la grille, mélange les polices et superpose les éléments. Il sert l'identité avant la lisibilité.</div>
+<a class="x" href="#">cliquer ici (peut-être)</a>`},
+
+{id:"acid",fam:"bold",name:"Acid graphics",en:"Acid Graphics / Chrome Type / Rave",era:"2019 → aujourd'hui",
+desc:"Fond noir, lettrage chromé étiré, vert acide, étoiles à quatre branches et grilles. L'esthétique rave et streetwear.",
+use:"Musique électronique, streetwear, événements nocturnes",avoid:"Contenus informatifs, accessibilité",
+keys:"acid graphics, chrome lettering, stretched type, acid green, rave flyer, 4-point star, wireframe grid, y3k",
+colors:["#050505","#D4FF00","#E6E6E6","#4A4A4A"],fonts:"Unbounded, Syne, Monument Extended",
+gf:"family=Unbounded:wght@400;900",
+css:`body{font-family:Unbounded,sans-serif;background:#050505;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:40px 40px;color:#E6E6E6;padding:26px;min-height:100vh;overflow:hidden;position:relative}
+.tag{border:1px solid #D4FF00;color:#D4FF00;font-size:11px;padding:5px 12px;border-radius:999px;display:inline-block}
+h1{font-size:clamp(46px,9vw,108px);font-weight:900;line-height:.88;letter-spacing:-.04em;margin-top:16px;background:linear-gradient(180deg,#fff 0%,#9a9a9a 42%,#fff 50%,#4a4a4a 72%,#ddd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;transform:scaleY(1.3);transform-origin:top}
+p{margin-top:70px;font-size:13px;max-width:36ch;line-height:1.6;color:#aaa}p b{color:#D4FF00;font-weight:400}
+.st{position:absolute;right:30px;bottom:30px;width:120px;height:120px;background:linear-gradient(135deg,#fff,#666 50%,#fff);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}`,
+body:`<span class="tag">RAVE // 2026</span><h1>ACIDE<br>CHROME</h1><p>Typo étirée, chrome liquide, <b>vert acide</b> et grilles filaires : l'esthétique des flyers de rave et du streetwear.</p><div class="st"></div>`},
+
+{id:"asciiint",fam:"bold",name:"ASCII interactif",en:"Interactive ASCII / ASCII Shader / Text-mode graphics",era:"ASCII art 1960 · creative coding 2020+",
+desc:"L'écran est une grille de caractères monospace recalculée à chaque image. Formes, lumière et réaction à la souris sont faites uniquement de texte : ici, un œil qui suit le curseur.",
+use:"Pages perso, portfolios, landing de dev tools, pages 404",avoid:"Texte long posé dessus sans zone calme, appareils très lents",
+keys:"interactive ASCII art, ASCII shader, cursor-reactive, eye follows cursor, character density ramp, monospace grid, generative typography, creative coding",
+colors:["#0A0A0A","#F0F0F0","#E63946","#5A5A5A"],fonts:"JetBrains Mono, IBM Plex Mono, Space Mono",
+gf:"family=JetBrains+Mono:wght@400",
+css:`html,body{height:100%;background:#0A0A0A;overflow:hidden}canvas{display:block;width:100%;height:100%}
+.l{position:fixed;left:16px;bottom:16px;font:12px "JetBrains Mono",monospace;color:#F0F0F0;background:#0A0A0A;border:1px solid #333;padding:8px 12px;letter-spacing:.04em}.l b{color:#E63946;font-weight:400}`,
+body:`<canvas id="c"></canvas><div class="l"><b>●</b> l'œil suit votre souris · cliquez dessus</div>
+<script>
+(function(){var c=document.getElementById("c"),x=c.getContext("2d"),R=" .,:;-=+*#%@",S=String.fromCharCode(92),I=["-",S,"|","/"];
+var W,H,cw,ch,cols,rows,E={},gx,gy,lx,ly,lm=-1e9,bs=-1,nb=performance.now()+2000,last=0;
+function L(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);var fs=W<500?11:13;x.font=fs+'px "JetBrains Mono",monospace';x.textBaseline="middle";cw=x.measureText("MMMMMMMMMM").width/10;ch=Math.round(fs*1.18);cols=Math.ceil(W/cw)+1;rows=Math.ceil(H/ch)+1;E.a=Math.min(W*.3,300);E.b=E.a*.52;E.x=W/2;E.y=H*.45;if(gx===undefined){gx=lx=E.x;gy=ly=E.y}}
+function mv(e){gx=e.clientX;gy=e.clientY;lm=performance.now()}
+addEventListener("pointermove",mv);addEventListener("pointerdown",function(e){mv(e);if(bs<0)bs=performance.now()});addEventListener("resize",L);
+function op(n){if(bs<0&&n>nb)bs=n;if(bs>=0){var p=(n-bs)/210;if(p>=1){bs=-1;nb=n+2200+Math.random()*4000;return 1}return Math.abs(Math.cos(p*Math.PI))}return 1}
+function f(n){requestAnimationFrame(f);if(n-last<32)return;last=n;var idle=n-lm>2200;if(idle){gx=E.x+Math.cos(n*.0005)*E.a*1.4;gy=E.y+Math.sin(n*.0007)*E.b*2.2}var k=idle?.05:.18;lx+=(gx-lx)*k;ly+=(gy-ly)*k;
+var B=E.b*op(n),dx=lx-E.x,dy=ly-E.y,d=Math.hypot(dx,dy)||1,m=Math.min(d/(E.a*2),1),px=E.x+dx/d*m*E.a*.45,py=E.y+dy/d*m*E.b*.42,ri=E.b*.74,rp=ri*(.34+.16*Math.min(d/E.a,1)),hx=px-rp*.45,hy=py-rp*.5,hr=Math.max(rp*.3,cw*.9);
+var A=[[],[],[],[],[]];
+for(var j=0;j<rows;j++){var y=j*ch+ch/2,ry=y-E.y,ay=Math.abs(ry),s=["","","","",""];
+for(var i=0;i<cols;i++){var X=i*cw+cw/2,o=[" "," "," "," "," "],rx=(X-E.x)/E.a,eye=false;
+if(rx>-1&&rx<1){var sh=1-rx*rx,lid=B*sh;if(ay<lid){eye=true;var qx=X-px,qy=y-py,qd=Math.hypot(qx,qy);
+if(qd<rp){if(Math.hypot(X-hx,y-hy)<hr)o[4]="@"}else if(qd<ri){if(qd>ri*.86)o[3]="#";else if(qd<rp*1.3)o[3]="*";else{var q=Math.round(Math.atan2(qy,qx)/(Math.PI/4));o[3]=I[((q%4)+4)%4]}}
+else{var e=1-ay/lid,v=Math.pow(e,.6)*Math.pow(sh,.35);o[2]=R[Math.min(11,2+Math.floor(v*10))]}}
+else if(ay<lid+ch){eye=true;var up=ry<0,sl=2*B*rx/E.a*(up?1:-1);o[2]=Math.abs(sl)<.28?(up?"_":"-"):(sl>0?S:"/")}}
+if(!eye){var mx=X-lx,my=y-ly,dm=Math.hypot(mx,my),base=.5+.5*Math.sin(X*.011+n*.00055)*Math.cos(y*.016-n*.00042),rip=Math.exp(-dm/200)*(.5+.5*Math.sin(dm*.055-n*.005)),v2=base*.26+rip*.85;
+if(v2>.16){var cc=R[Math.min(11,Math.floor(v2*12))];if(rip>.5)o[1]=cc;else o[0]=cc}}
+for(var t=0;t<5;t++)s[t]+=o[t]}
+for(var t2=0;t2<5;t2++)A[t2].push(s[t2])}
+x.fillStyle="#0A0A0A";x.fillRect(0,0,W,H);var C=["rgba(240,240,240,.16)","rgba(240,240,240,.46)","#E6E6E6","#E63946","#FFFFFF"];
+for(var l=0;l<5;l++){x.fillStyle=C[l];for(var r=0;r<A[l].length;r++)if(/[^ ]/.test(A[l][r]))x.fillText(A[l][r],0,r*ch+ch/2)}}
+L();if(document.fonts)document.fonts.ready.then(L);requestAnimationFrame(f)})();
+<\/script>`},
+
+/* ───────────── PROFONDEUR & MATIÈRE ───────────── */
+{id:"glass",fam:"depth",name:"Glassmorphisme",en:"Glassmorphism / Frosted Glass",era:"2020 → aujourd'hui",
+desc:"Panneaux translucides dépolis (backdrop-filter) posés sur des formes colorées. Donne une sensation de couches.",
+use:"Cartes, widgets, en-têtes collants, apps finance et musique",avoid:"Fonds unis (l'effet disparaît), texte long sur verre",
+keys:"glassmorphism, frosted glass, backdrop blur, translucent card, subtle white border, colorful blobs behind",
+colors:["#1A1033","#FF5ACD","#5A8BFF","#FFC65A","#FFFFFF"],fonts:"Outfit, Plus Jakarta Sans",
+gf:"family=Outfit:wght@300;500;700",
+css:`body{font-family:Outfit,sans-serif;min-height:100vh;background:#1A1033;color:#fff;display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
+.b{position:absolute;border-radius:50%}.b1{width:230px;height:230px;background:#FF5ACD;top:8%;left:12%}.b2{width:270px;height:270px;background:#5A8BFF;bottom:4%;right:10%}.b3{width:130px;height:130px;background:#FFC65A;top:16%;right:26%}
+.g{position:relative;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:24px;padding:26px;width:min(380px,100%);box-shadow:0 8px 32px rgba(0,0,0,.25)}
+.s{font-size:13px;opacity:.75}.v{font-size:40px;font-weight:700;letter-spacing:-.02em;margin:4px 0 18px}
+.r{display:flex;justify-content:space-between;font-size:14px;padding:10px 0;border-top:1px solid rgba(255,255,255,.2)}
+.btn{margin-top:16px;display:block;text-align:center;padding:12px;border-radius:14px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);font-weight:500}`,
+body:`<div class="b b1"></div><div class="b b2"></div><div class="b b3"></div>
+<div class="g"><div class="s">Solde disponible</div><div class="v">4 280,50 €</div>
+<div class="r"><span>Courses</span><span>− 62,40 €</span></div><div class="r"><span>Salaire</span><span>+ 2 150,00 €</span></div><span class="btn">Envoyer de l'argent</span></div>`},
+
+{id:"liquid",fam:"depth",name:"Liquid Glass",en:"Liquid Glass / Apple-style glass",era:"2025 → aujourd'hui",
+desc:"Verre clair et brillant, reflets spéculaires sur les bords, barres flottantes en pilule au-dessus du contenu.",
+use:"Apps mobiles, lecteurs média, barres d'outils flottantes",avoid:"Contrastes faibles sur fonds clairs : vérifier la lisibilité",
+keys:"liquid glass, specular highlights, floating pill tab bar, saturated backdrop blur, glossy edges, translucent controls",
+colors:["#87B7E8","#F3C6A5","#3B5534","#FFFFFF","#FF7A59"],fonts:"Inter, SF Pro",
+gf:"family=Inter:wght@400;600;700",
+css:`body{font-family:Inter,sans-serif;min-height:100vh;color:#fff;background:linear-gradient(170deg,#87B7E8 0%,#F3C6A5 55%,#6E8F5A 56%,#3B5534 100%);padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.t{text-shadow:0 1px 12px rgba(0,0,0,.25)}.t b{font-size:clamp(54px,10vw,84px);font-weight:600;letter-spacing:-.03em;display:block;line-height:1}
+.lg{background:rgba(255,255,255,.18);backdrop-filter:blur(10px) saturate(180%);-webkit-backdrop-filter:blur(10px) saturate(180%);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.3),0 10px 30px rgba(0,0,0,.18)}
+.now{padding:14px;display:flex;gap:14px;align-items:center;max-width:400px;border-radius:28px;width:100%;margin:0 auto}
+.art{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,#FF7A59,#B23A8F);flex:none}.now small{opacity:.8}
+.bar{display:flex;justify-content:space-around;padding:8px;max-width:400px;border-radius:999px;margin:0 auto;width:100%}
+.bar span{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600}.bar .on{background:rgba(255,255,255,.4)}`,
+body:`<div class="t">Vendredi 18 décembre<b>9:41</b></div><div><div class="lg now"><div class="art"></div><div><b>Lumière d'hiver</b><br><small>Écoute en cours · 2:14</small></div></div></div>
+<div class="lg bar"><span class="on">Accueil</span><span>Musique</span><span>Radio</span><span>Chercher</span></div>`},
+
+{id:"neu",fam:"depth",name:"Néomorphisme",en:"Neumorphism / Soft UI",era:"2019–2021",
+desc:"Éléments extrudés ou creusés dans un fond uni grâce à deux ombres (claire et sombre). Très doux, très tactile.",
+use:"Contrôles domotiques, lecteurs, calculatrices",avoid:"Faible contraste : à réserver aux éléments secondaires",
+keys:"neumorphism, soft UI, extruded, dual shadows light and dark, monochrome background, embossed controls, inset pressed state",
+colors:["#E0E5EC","#A3B1C6","#FFFFFF","#3D4659","#6C63FF"],fonts:"Nunito, Poppins",
+gf:"family=Nunito:wght@400;700;800",
+css:`body{font-family:Nunito,sans-serif;background:#E0E5EC;color:#5A6478;min-height:100vh;display:grid;place-items:center;padding:24px}
+.p{border-radius:30px;box-shadow:10px 10px 20px #A3B1C6,-10px -10px 20px #fff;padding:28px;width:min(330px,100%);display:grid;gap:22px;justify-items:center}
+.l{font-weight:700;letter-spacing:.1em;font-size:12px;text-transform:uppercase}
+.d{width:160px;height:160px;border-radius:50%;box-shadow:inset 9px 9px 18px #A3B1C6,inset -9px -9px 18px #fff;display:grid;place-items:center;font-size:42px;font-weight:800;color:#3D4659}
+.d small{display:block;font-size:12px;font-weight:700;color:#8892A6;text-align:center}
+.r{display:flex;gap:18px}.k{width:56px;height:56px;border-radius:18px;box-shadow:6px 6px 12px #A3B1C6,-6px -6px 12px #fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.k.on{box-shadow:inset 4px 4px 8px #A3B1C6,inset -4px -4px 8px #fff;color:#6C63FF}`,
+body:`<div class="p"><div class="l">Salon</div><div class="d"><div>21°<small>Chauffage</small></div></div><div class="r"><div class="k">−</div><div class="k on">⏻</div><div class="k">+</div></div></div>`},
+
+{id:"clay",fam:"depth",name:"Claymorphisme",en:"Claymorphism",era:"2021 → aujourd'hui",
+desc:"Formes gonflées comme de la pâte à modeler : grands arrondis, ombres internes claires et sombres, pastels.",
+use:"Apps enfants, jeux, bien-être, onboarding ludique",avoid:"Logiciels pro, finance, juridique",
+keys:"claymorphism, puffy 3D, inflated shapes, inner shadows, pastel colors, soft clay, rounded 32px",
+colors:["#EAF2FF","#FFC6D9","#C8F2D7","#FFE7A8","#2E2A47"],fonts:"Fredoka, Baloo 2, Nunito",
+gf:"family=Fredoka:wght@400;600;700",
+css:`body{font-family:Fredoka,sans-serif;background:#EAF2FF;color:#2E2A47;padding:24px;min-height:100vh;display:grid;place-items:center}
+.c{background:#fff;border-radius:34px;box-shadow:18px 18px 36px rgba(116,140,200,.35),inset -8px -8px 16px rgba(116,140,200,.22),inset 8px 8px 16px #fff;padding:24px;width:min(540px,100%)}
+h1{font-weight:700;font-size:28px;margin-bottom:4px}p{opacity:.7;margin-bottom:18px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.i{border-radius:28px;padding:18px 8px;text-align:center;font-weight:600;box-shadow:10px 10px 20px rgba(116,140,200,.35),inset -6px -6px 12px rgba(0,0,0,.08),inset 6px 6px 12px rgba(255,255,255,.75)}
+.ball{width:48px;height:48px;border-radius:50%;margin:0 auto 10px;box-shadow:inset -6px -6px 10px rgba(0,0,0,.15),inset 6px 6px 10px rgba(255,255,255,.6)}`,
+body:`<div class="c"><h1>Choisis ton univers</h1><p>Trois mondes à explorer aujourd'hui.</p><div class="g">
+<div class="i" style="background:#FFC6D9"><div class="ball" style="background:#FF7EA8"></div>Jeux</div>
+<div class="i" style="background:#C8F2D7"><div class="ball" style="background:#3CCB7F"></div>Sport</div>
+<div class="i" style="background:#FFE7A8"><div class="ball" style="background:#FFB800"></div>Musique</div></div></div>`},
+
+{id:"skeuo",fam:"depth",name:"Skeuomorphisme",en:"Skeuomorphism / iOS 6 era",era:"2007–2013",
+desc:"L'interface imite les objets réels : textures de lin, boutons gélifiés, interrupteurs en relief, texte gravé.",
+use:"Apps rétro, instruments de musique, jeux, effet nostalgique",avoid:"Produits qui doivent paraître actuels et légers",
+keys:"skeuomorphism, ios 6 style, glossy gel buttons, embossed text, linen texture, realistic toggles, bevel and gradient",
+colors:["#C5CCD4","#6D84A2","#B71C11","#385487","#FFFFFF"],fonts:"Helvetica Neue, Lucida Grande",
+gf:"",
+css:`body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#C5CCD4;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,transparent 2px 5px);color:#4C566C;min-height:100vh}
+header{background:linear-gradient(#B0BCCD,#6D84A2);border-bottom:1px solid #2D3642;color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.5);font-weight:bold;font-size:20px;text-align:center;padding:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.grp{margin:18px;background:#fff;border:1px solid #ABABAB;border-radius:10px;box-shadow:0 1px 0 #fff;max-width:480px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #E0E0E0;font-weight:bold;color:#000;font-size:16px}.row:last-child{border:0}
+.v{color:#385487;font-weight:normal}
+.sw{width:80px;height:28px;border-radius:14px;background:linear-gradient(#0A64D6,#3F95F5);box-shadow:inset 0 2px 3px rgba(0,0,0,.4);color:#fff;font-size:14px;line-height:28px;padding-left:12px;position:relative;text-shadow:0 -1px 0 rgba(0,0,0,.3)}
+.sw:after{content:"";position:absolute;right:0;top:0;width:28px;height:28px;border-radius:50%;background:linear-gradient(#CECECE,#FBFBFB);box-shadow:0 0 2px rgba(0,0,0,.5)}
+.gb{display:block;margin:18px;max-width:480px;padding:12px;border-radius:10px;border:1px solid #8B1A13;background:linear-gradient(#F18B85 0%,#E34A3F 50%,#D2261A 51%,#B71C11 100%);color:#fff;font-weight:bold;font-size:17px;text-align:center;text-shadow:0 -1px 0 rgba(0,0,0,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 1px rgba(0,0,0,.3)}`,
+body:`<header>Réglages</header><div class="grp"><div class="row">Mode Avion<div class="sw">OUI</div></div><div class="row">Wi-Fi<span class="v">Maison ›</span></div><div class="row">Notifications<span class="v">›</span></div></div><span class="gb">Effacer l'historique</span>`},
+
+{id:"iso",fam:"depth",name:"Isométrique",en:"Isometric Illustration / 2.5D",era:"2016 → aujourd'hui",
+desc:"Objets dessinés à 30° sans perspective, faces claires, moyennes et sombres. Explique des systèmes de façon lisible.",
+use:"Explications de produit, onboarding, cartes, architecture",avoid:"Quand une photo ou un schéma simple suffit",
+keys:"isometric illustration, 2.5D, 30 degree angle, three-tone faces, blocks, low-poly city, technical",
+colors:["#F5F7FB","#5B8DEF","#F2A65A","#7BD389","#1F2A44"],fonts:"IBM Plex Sans, Inter",
+gf:"family=IBM+Plex+Sans:wght@400;600",
+css:`body{font-family:"IBM Plex Sans",sans-serif;background:#F5F7FB;color:#1F2A44;padding:28px;display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center;min-height:100vh}
+small{font-weight:600;letter-spacing:.12em;font-size:11px;color:#5B8DEF;text-transform:uppercase}
+h1{font-size:clamp(28px,4.5vw,48px);font-weight:600;line-height:1.05;margin:10px 0}p{color:#56607A;line-height:1.6;max-width:36ch}
+svg{width:100%;max-height:420px}
+@media(max-width:560px){body{grid-template-columns:1fr}svg{max-height:200px}}`,
+body:`<div><small>Infrastructure</small><h1>Le monde vu à 30°.</h1><p>L'isométrie montre un système entier d'un seul coup d'œil, sans point de fuite. Chaque face a son ton : clair, moyen, sombre.</p></div>
+<svg viewBox="0 0 320 250"><defs><g id="c" stroke="#1F2A44" stroke-width="1.5" stroke-linejoin="round"><polygon points="0,0 40,-20 80,0 40,20" fill="currentColor"/><polygon points="0,0 40,20 40,70 0,50" fill="currentColor"/><polygon points="0,0 40,20 40,70 0,50" fill="#000" fill-opacity=".14"/><polygon points="40,20 80,0 80,50 40,70" fill="currentColor"/><polygon points="40,20 80,0 80,50 40,70" fill="#000" fill-opacity=".3"/></g></defs>
+<polygon points="160,95 300,165 160,235 20,165" fill="#E3E9F6" stroke="#C9D3E8"/>
+<use href="#c" x="120" y="100" color="#5B8DEF"/><use href="#c" x="120" y="50" color="#EF6F6C"/><use href="#c" x="80" y="120" color="#7BD389"/><use href="#c" x="160" y="120" color="#F2A65A"/></svg>`},
+
+/* ───────────── RÉTRO & NOSTALGIE ───────────── */
+{id:"artdeco",fam:"retro",name:"Art déco",en:"Art Deco / Gatsby",era:"1920–1935",
+desc:"Noir et or, symétrie, éventails, filets fins et capitales espacées. Luxe géométrique.",
+use:"Hôtels, bars, événements, invitations, marques premium",avoid:"Produits du quotidien, apps rapides",
+keys:"art deco, gatsby, black and gold, geometric fan, symmetry, thin gold lines, spaced capitals, 1920s luxury",
+colors:["#0D0D0D","#C9A227","#F2D57E","#E9D8A6","#1E1A10"],fonts:"Limelight, Poiret One, Josefin Sans",
+gf:"family=Limelight&family=Josefin+Sans:wght@300;400;600",
+css:`body{background:#0D0D0D;color:#E9D8A6;font-family:"Josefin Sans",sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}
+.f{border:2px solid #C9A227;padding:8px;max-width:460px;width:100%}
+.in{border:1px solid #C9A227;padding:30px 22px;text-align:center;background:radial-gradient(circle at 50% 0,#2A2410,#0D0D0D 70%)}
+.fan{width:130px;height:65px;margin:0 auto 16px;background:repeating-conic-gradient(from -90deg at 50% 100%,#C9A227 0 3deg,transparent 3deg 15deg);-webkit-mask:radial-gradient(circle at 50% 100%,#000 64px,transparent 65px);mask:radial-gradient(circle at 50% 100%,#000 64px,transparent 65px)}
+.l{display:flex;align-items:center;gap:12px;justify-content:center;font-size:12px;letter-spacing:.4em;text-transform:uppercase}.l:before,.l:after{content:"";height:1px;width:40px;background:#C9A227}
+h1{font-family:Limelight,serif;font-weight:400;font-size:clamp(30px,5vw,50px);letter-spacing:.06em;color:#F2D57E;margin:10px 0 6px}
+p{font-weight:300;letter-spacing:.15em}.btn{display:inline-block;margin-top:22px;border:1px solid #C9A227;padding:10px 26px;letter-spacing:.3em;font-size:12px;text-transform:uppercase;color:#F2D57E}`,
+body:`<div class="f"><div class="in"><div class="fan"></div><div class="l">Soirée privée</div><h1>Le Grand Salon</h1><p>31 décembre · Minuit</p><span class="btn">Réserver</span></div></div>`},
+
+{id:"bauhaus",fam:"retro",name:"Bauhaus",en:"Bauhaus",era:"1919–1933 · Allemagne",
+desc:"Cercles, carrés et triangles en rouge, bleu, jaune et noir. La forme suit la fonction, la géométrie est le décor.",
+use:"Musées, design, architecture, identités fortes",avoid:"Interfaces avec beaucoup de texte",
+keys:"bauhaus, primary colors red blue yellow, geometric shapes circle square triangle, form follows function, modernist poster",
+colors:["#F0EBE0","#D7261E","#1F4E9E","#F2C12E","#111111"],fonts:"Jost, Futura, Josefin Sans",
+gf:"family=Jost:wght@400;600;700",
+css:`body{font-family:Jost,Futura,sans-serif;background:#F0EBE0;color:#111;min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.comp{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;min-height:260px}
+.q{position:relative;overflow:hidden}.a{background:#1F4E9E}.a:after{content:"";position:absolute;inset:16%;border-radius:50%;background:#D7261E}
+.b{background:#F2C12E}.c{background:#111}.c:after{content:"";position:absolute;left:0;right:0;top:50%;height:100%;border-radius:50% 50% 0 0;background:#F0EBE0}
+.d:after{content:"";position:absolute;inset:0;background:#D7261E;clip-path:polygon(0 100%,100% 100%,50% 0)}
+.t{padding:30px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+h1{font-size:clamp(34px,6vw,70px);font-weight:700;line-height:.9;text-transform:uppercase}p{line-height:1.55;max-width:34ch}
+.btn{background:#D7261E;color:#fff;padding:12px 20px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:13px;align-self:flex-start}
+@media(max-width:560px){body{grid-template-columns:1fr}.comp{min-height:200px}}`,
+body:`<div class="comp"><div class="q a"></div><div class="q b"></div><div class="q c"></div><div class="q d"></div></div>
+<div class="t"><h1>Forme<br>suit<br>fonction</h1><p>Trois couleurs primaires, trois formes de base et une typographie géométrique. Rien de plus.</p><span class="btn">Visiter l'école</span></div>`},
+
+{id:"news",fam:"retro",name:"Journal",en:"Newspaper / Broadsheet Editorial",era:"XIXᵉ siècle → aujourd'hui",
+desc:"Titre de une, colonnes justifiées, filets, lettrine, date et prix. Le sérieux et la densité de la presse papier.",
+use:"Blogs, newsletters, médias, sites de contenu",avoid:"Apps interactives, petites surfaces mobiles",
+keys:"newspaper layout, broadsheet, masthead, multi-column text, drop cap, double rule, serif headlines, editorial",
+colors:["#F9F7F1","#111111","#CCCCCC","#8B0000"],fonts:"Playfair Display, Libre Caslon Text, Old Standard TT",
+gf:"family=Playfair+Display:wght@700;900&family=Libre+Caslon+Text:wght@400;700",
+css:`body{background:#F9F7F1;color:#111;font-family:"Libre Caslon Text",serif;padding:20px}.w{max-width:900px;margin:auto}
+.mast{text-align:center;border-bottom:4px double #111;padding-bottom:8px}.mast h1{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(30px,7vw,66px);letter-spacing:-.01em}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid #111;padding:6px 0;margin-bottom:14px;flex-wrap:wrap}
+h2{font-family:"Playfair Display",serif;font-size:clamp(22px,4vw,36px);line-height:1.08;margin-bottom:12px}
+.cols{columns:3 180px;column-gap:20px;column-rule:1px solid #ccc;font-size:13px;line-height:1.55;text-align:justify;hyphens:auto}.cols p{margin-bottom:8px}
+.cols p:first-child:first-letter{float:left;font-family:"Playfair Display",serif;font-size:54px;line-height:.8;padding:4px 6px 0 0;font-weight:900}`,
+body:`<div class="w"><div class="mast"><h1>Le Quotidien du Web</h1></div><div class="meta"><span>Vendredi 18 décembre 2026</span><span>Édition du matin</span><span>2,40 €</span></div>
+<h2>Le retour des colonnes de journal sur les écrans</h2><div class="cols"><p>Les designers redécouvrent la mise en page de presse : un titre de une imposant, des colonnes serrées, des filets fins et une lettrine pour ouvrir l'article. Le résultat inspire confiance et donne envie de lire.</p><p>Cette esthétique fonctionne pour les newsletters, les blogs et les médias indépendants, qui veulent se distinguer des gabarits génériques. Elle demande une typographie soignée et un vrai contenu.</p><p>Sur mobile, les colonnes se replient en une seule. Le caractère du journal reste porté par les titres serif et les filets.</p></div></div>`},
+
+{id:"retroos",fam:"retro",name:"Rétro OS (Windows 95)",en:"Retro OS / Windows 95 UI",era:"1995–2000",
+desc:"Fenêtres grises en relief, barre de titre bleue, boutons biseautés, bureau sarcelle. La nostalgie de l'informatique perso.",
+use:"Portfolios ludiques, jeux, sites événementiels décalés",avoid:"Produits sérieux grand public",
+keys:"windows 95 UI, retro OS, beveled buttons, grey chrome, navy title bar, teal desktop, pixel icons, 98.css",
+colors:["#008080","#C0C0C0","#000080","#1084D0","#FFFFFF"],fonts:"MS Sans Serif, Tahoma, Pixelify Sans",
+gf:"",
+css:`body{background:#008080;font-family:Tahoma,Verdana,sans-serif;font-size:12px;min-height:100vh;position:relative;padding:18px 18px 50px;display:flex;gap:24px;align-items:flex-start}
+.ics{display:grid;gap:16px}.ic{color:#fff;text-align:center;width:72px}.ic div{width:32px;height:28px;margin:0 auto 4px;background:#FFE680;border:1px solid #000;box-shadow:2px 2px 0 #806600}
+.w{background:#C0C0C0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff;padding:3px;width:min(360px,100%)}
+.t{background:linear-gradient(90deg,navy,#1084d0);color:#fff;font-weight:bold;padding:3px 4px;display:flex;justify-content:space-between;align-items:center}
+.x{background:#C0C0C0;color:#000;width:16px;height:14px;font-size:10px;line-height:13px;text-align:center;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff}
+.c{padding:10px}fieldset{border:1px solid grey;box-shadow:1px 1px #fff;padding:8px;margin-bottom:10px}
+.f{background:#fff;box-shadow:inset 1px 1px grey,inset -1px -1px #fff,inset 2px 2px #0a0a0a;padding:4px 6px;margin:6px 0}
+.bt{text-align:right}.b{background:#C0C0C0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px grey,inset 2px 2px #dfdfdf;padding:5px 14px;min-width:75px;text-align:center;display:inline-block;margin-left:6px}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#C0C0C0;box-shadow:inset 0 1px #fff;padding:3px;display:flex;justify-content:space-between}
+.clk{box-shadow:inset 1px 1px grey,inset -1px -1px #fff;padding:4px 10px}`,
+body:`<div class="ics"><div class="ic"><div></div>Poste de travail</div><div class="ic"><div></div>Mes documents</div></div>
+<div class="w"><div class="t"><span>Enregistrer sous…</span><span class="x">✕</span></div><div class="c"><fieldset><legend>Fichier</legend>Nom du fichier :<div class="f">liste_courses.txt</div><label><input type="checkbox" checked> Créer une copie de sauvegarde</label></fieldset><div class="bt"><span class="b">OK</span><span class="b">Annuler</span></div></div></div>
+<div class="bar"><span class="b" style="font-weight:bold;min-width:0">⊞ Démarrer</span><span class="clk">10:16</span></div>`},
+
+{id:"terminal",fam:"retro",name:"Terminal CRT",en:"Terminal / CRT / Hacker aesthetic",era:"1970–1985 · revival dev tools",
+desc:"Phosphore vert sur noir, lignes de balayage, curseur clignotant, police monospace. L'écran cathodique.",
+use:"Outils dev, CLI, jeux, pages 404, portfolios techniques",avoid:"Public non technique, lecture longue",
+keys:"CRT terminal, green phosphor, scanlines, monospace, blinking cursor, command line, retro computer, text glow",
+colors:["#0B0F0B","#33FF66","#1E9E44","#FFB000"],fonts:"VT323, IBM Plex Mono, JetBrains Mono",
+gf:"family=VT323",
+css:`body{background:#0B0F0B;color:#33FF66;font-family:VT323,monospace;font-size:21px;line-height:1.3;min-height:100vh;padding:22px;text-shadow:0 0 6px rgba(51,255,102,.6);position:relative}
+body:after{content:"";position:fixed;inset:0;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.35) 2px 4px);pointer-events:none}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.6));pointer-events:none}
+.d{color:#1E9E44}.a{color:#FFB000;text-shadow:0 0 6px rgba(255,176,0,.6)}pre{font:inherit;margin:10px 0}
+.cur{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}@media(prefers-reduced-motion:reduce){.cur{animation:none}}`,
+body:`<div><span class="d">user@atlas:~$</span> ./demarrer --style=terminal</div><div>[ OK ] Chargement des polices monospace</div><div>[ OK ] Phosphore vert activé</div><div class="a">[WARN] Lisibilité limitée hors contexte technique</div>
+<pre>+-----------------------------+
+|  SYSTÈME PRÊT · 640 Ko LIBRES |
++-----------------------------+</pre><div><span class="d">user@atlas:~$</span> <span class="cur">█</span></div>`},
+
+{id:"pixel",fam:"retro",name:"Pixel art 8-bit",en:"Pixel Art / 8-bit / Retro Game UI",era:"1983–1995 · consoles",
+desc:"Police pixel, couleurs limitées, bords carrés, boutons avec relief en pixels. L'interface de jeu vidéo rétro.",
+use:"Jeux, gamification, sites événementiels, mini-apps",avoid:"Texte long (la police pixel fatigue vite)",
+keys:"pixel art UI, 8-bit, NES palette, press start 2p, chunky pixel borders, retro game HUD, limited palette",
+colors:["#5C94FC","#000000","#FCE020","#E45C10","#00A800"],fonts:"Press Start 2P, Pixelify Sans, Silkscreen",
+gf:"family=Press+Start+2P",
+css:`body{font-family:"Press Start 2P",monospace;background:#5C94FC;color:#fff;min-height:100vh;padding:24px 20px 70px;font-size:11px;line-height:1.9;position:relative}
+.cl{position:absolute;right:70px;top:28px;width:96px;height:24px;background:#fff;box-shadow:16px -16px 0 #fff,32px -16px 0 #fff,48px -16px 0 #fff,48px 0 0 #fff,-16px 0 0 #fff}
+.box{background:#000;border:4px solid #fff;box-shadow:0 0 0 4px #000;padding:16px;max-width:400px;position:relative}
+h1{font-size:clamp(16px,3.6vw,26px);color:#FCE020;text-shadow:3px 3px 0 #C84C0C;line-height:1.4;margin-bottom:12px}
+.hp{color:#E40058;letter-spacing:4px}.btn{display:inline-block;background:#E45C10;padding:10px 14px;box-shadow:inset -4px -4px 0 #A82000,inset 4px 4px 0 #FCA044;margin-top:12px}
+.g{position:fixed;bottom:0;left:0;right:0;height:42px;background:repeating-linear-gradient(90deg,#C84C0C 0 30px,#A02800 30px 32px);border-top:6px solid #00A800}`,
+body:`<div class="cl"></div><div class="box"><h1>NIVEAU 1-1</h1><div>VIES <span class="hp">♥♥♥</span></div><div>SCORE 004200</div><div>&gt; APPUIE SUR START</div><span class="btn">START</span></div><div class="g"></div>`},
+
+{id:"y2k",fam:"retro",name:"Y2K",en:"Y2K Aesthetic / Cyber Y2K",era:"1997–2004",
+desc:"Chrome, bulles, paillettes, dégradés pastel et boutons gélifiés. L'optimisme numérique du passage à l'an 2000.",
+use:"Mode, beauté, musique pop, marques Gen Z",avoid:"Contextes professionnels ou institutionnels",
+keys:"y2k aesthetic, chrome text, bubble shapes, sparkles, pastel pink and baby blue, glossy pill buttons, cyber cute",
+colors:["#C9E7FF","#F7C8F0","#FF5CC8","#6B5BD6","#FFFFFF"],fonts:"Orbitron, Michroma, Syne",
+gf:"family=Orbitron:wght@900&family=Inter:wght@400;700",
+css:`body{font-family:Inter,sans-serif;min-height:100vh;background:linear-gradient(180deg,#C9E7FF 0%,#F7C8F0 100%);color:#2B1B5C;padding:26px;position:relative;overflow:hidden}
+h1{font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(32px,6.4vw,66px);line-height:1;background:linear-gradient(180deg,#fff,#B8C6DB 40%,#5A6B8C 55%,#E8EEF7 70%,#9AA8C0);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #6B5BD6;filter:drop-shadow(0 3px 0 #FF6EC7)}
+p{margin:14px 0;max-width:40ch}.sp{position:absolute;color:#fff;text-shadow:0 0 10px #fff,0 0 20px #FF9DE2}
+.win{background:rgba(255,255,255,.55);border:2px solid #fff;border-radius:18px;padding:14px;max-width:400px;box-shadow:0 0 0 2px #B9A6FF;margin-bottom:18px;font-size:13px}
+.pb{height:14px;border-radius:9px;background:#fff;margin-top:8px;overflow:hidden;border:1px solid #B9A6FF}.pb i{display:block;height:100%;width:68%;background:repeating-linear-gradient(45deg,#FF5CC8 0 8px,#FF9DE2 8px 16px)}
+.pill{display:inline-block;padding:12px 28px;border-radius:999px;background:linear-gradient(180deg,#FFB3E6 0%,#FF5CC8 50%,#E93BB0 100%);color:#fff;font-weight:700;box-shadow:inset 0 2px 0 rgba(255,255,255,.8),0 4px 0 #A8268A;border:2px solid #fff}`,
+body:`<span class="sp" style="right:40px;top:30px;font-size:40px">✦</span><span class="sp" style="right:110px;top:90px;font-size:22px">✧</span><span class="sp" style="right:60px;bottom:50px;font-size:30px">✦</span>
+<h1>MILLÉNIUM<br>2000</h1><p>Chrome, bulles, paillettes et boutons gélifiés : l'optimisme numérique du passage à l'an 2000.</p>
+<div class="win">Téléchargement de l'avenir… 68 %<div class="pb"><i></i></div></div><span class="pill">Entrer ✦</span>`},
+
+{id:"aero",fam:"retro",name:"Frutiger Aero",en:"Frutiger Aero / Web 2.0 gloss",era:"2004–2013",
+desc:"Ciel bleu, herbe verte, bulles d'eau, verre brillant et boutons aqua. L'esthétique Vista, Wii et iPod.",
+use:"Apps nature, eau, écologie, nostalgie Web 2.0",avoid:"Interfaces sobres ou très denses",
+keys:"frutiger aero, web 2.0 gloss, aqua buttons, sky and grass, water bubbles, glossy reflections, vista, skeuo-light",
+colors:["#4FB3F6","#BDE6FF","#9BE15D","#0D7FD6","#FFFFFF"],fonts:"Nunito Sans, Segoe UI, Frutiger",
+gf:"family=Nunito+Sans:wght@300;400;700",
+css:`body{font-family:"Nunito Sans","Segoe UI",sans-serif;min-height:100vh;background:linear-gradient(180deg,#4FB3F6 0%,#BDE6FF 58%,#9BE15D 59%,#3FA34D 100%);color:#08345C;padding:26px;position:relative;overflow:hidden}
+.bub{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(255,255,255,.15) 35%,rgba(120,200,255,.25) 70%,rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.7)}
+.p{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(225,243,255,.72));border:1px solid #fff;border-radius:14px;padding:20px;max-width:440px;box-shadow:0 8px 24px rgba(0,60,120,.25)}
+h1{font-size:clamp(24px,4.5vw,40px);font-weight:300;color:#0B4F8A;line-height:1.1}p{margin:10px 0 16px;line-height:1.5}
+.aq,.gr{display:inline-block;padding:10px 26px;border-radius:999px;color:#fff;font-weight:700;text-shadow:0 1px 1px rgba(0,0,0,.3);margin-right:8px}
+.aq{background:linear-gradient(180deg,#9CE3FF 0%,#2FA8F0 50%,#0D7FD6 51%,#38B6FF 100%);box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(0,60,120,.4);border:1px solid #0A6CB8}
+.gr{background:linear-gradient(180deg,#C8F7A0 0%,#5BC236 50%,#3E9E1E 51%,#6AD13F 100%);box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(20,90,20,.4);border:1px solid #2F7F14}`,
+body:`<div class="bub" style="width:90px;height:90px;right:40px;top:30px"></div><div class="bub" style="width:46px;height:46px;right:150px;top:110px"></div><div class="bub" style="width:60px;height:60px;right:70px;bottom:60px"></div>
+<div class="p"><h1>Bienvenue dans le futur propre</h1><p>Ciel bleu, herbe verte, bulles d'eau et boutons brillants : l'esthétique Windows Vista, Wii et iPod des années 2005 à 2012.</p><span class="aq">Démarrer</span><span class="gr">Explorer</span></div>`},
+
+{id:"vapor",fam:"retro",name:"Vaporwave",en:"Vaporwave",era:"2010–2016 · internet",
+desc:"Rose et cyan pastel, fenêtres Windows, texte japonais, lettres pleine chasse, grille rétro. Nostalgie ironique.",
+use:"Musique, art numérique, merch, pages fun",avoid:"Tout ce qui doit inspirer confiance",
+keys:"vaporwave, aesthetic, pastel pink and cyan, fullwidth text, japanese characters, windows 95 window, retro grid, glitch",
+colors:["#FF71CE","#B967FF","#01CDFE","#05FFA1","#FFFB96"],fonts:"Space Mono, VT323, MS Gothic",
+gf:"family=Space+Mono:wght@400;700",
+css:`body{font-family:"Space Mono",monospace;min-height:100vh;background:linear-gradient(180deg,#FF71CE 0%,#B967FF 55%,#01CDFE 100%);color:#fff;padding:26px;position:relative;overflow:hidden}
+.gr{position:absolute;bottom:0;left:-20%;right:-20%;height:45%;background-image:linear-gradient(#05FFA1 2px,transparent 2px),linear-gradient(90deg,#05FFA1 2px,transparent 2px);background-size:44px 44px;transform:perspective(300px) rotateX(60deg);transform-origin:bottom;opacity:.75}
+h1{font-size:clamp(32px,7vw,72px);letter-spacing:.12em;color:#FFFB96;text-shadow:4px 4px 0 #01CDFE,8px 8px 0 #FF71CE;position:relative;line-height:1.05}
+.jp{font-size:clamp(16px,3vw,24px);letter-spacing:.3em;margin:6px 0 18px;position:relative}
+.win{background:#C0C0C0;border:2px solid;border-color:#fff #404040 #404040 #fff;max-width:340px;font-size:12px;color:#000;position:relative}
+.tb{background:linear-gradient(90deg,#000080,#1084D0);color:#fff;padding:3px 6px;display:flex;justify-content:space-between;font-weight:700}.wc{padding:12px}`,
+body:`<div class="gr"></div><h1>ＶＡＰＯＲ</h1><div class="jp">ヴェイパーウェイヴ</div>
+<div class="win"><div class="tb"><span>ＡＥＳＴＨＥＴＩＣ.exe</span><span>✕</span></div><div class="wc">Nostalgie d'un futur qui n'a jamais existé. Lecture en boucle activée.</div></div>`},
+
+{id:"synth",fam:"retro",name:"Synthwave",en:"Synthwave / Outrun / Retro-futurism",era:"Années 80 · revival 2010+",
+desc:"Nuit violette, soleil rayé, grille néon en perspective, chrome et lettres lumineuses. Le futur vu de 1984.",
+use:"Jeux, musique, événements, sites de démo",avoid:"Contextes sérieux ou d'information",
+keys:"synthwave, outrun, retro-futurism, neon grid, striped sunset sun, magenta and cyan glow, 80s chrome, miami",
+colors:["#12002B","#FF2E97","#2DE2E6","#FFE53B","#F9F9F9"],fonts:"Monoton, Audiowide, Orbitron",
+gf:"family=Monoton&family=Audiowide",
+css:`body{background:linear-gradient(#12002B 55%,#2A0845);color:#fff;min-height:100vh;overflow:hidden;position:relative;font-family:Audiowide,sans-serif;display:flex;flex-direction:column;align-items:center;padding-top:20px;text-align:center}
+.sun{position:absolute;top:60px;left:50%;transform:translateX(-50%);width:210px;height:210px;border-radius:50%;background:linear-gradient(#FFE53B,#FF2E97 75%);-webkit-mask:linear-gradient(#000 52%,transparent 52% 56%,#000 56% 64%,transparent 64% 69%,#000 69% 76%,transparent 76% 82%,#000 82%);mask:linear-gradient(#000 52%,transparent 52% 56%,#000 56% 64%,transparent 64% 69%,#000 69% 76%,transparent 76% 82%,#000 82%)}
+.grid{position:absolute;bottom:0;left:-50%;right:-50%;height:42%;background-image:linear-gradient(#FF2E97 2px,transparent 2px),linear-gradient(90deg,#FF2E97 2px,transparent 2px);background-size:60px 34px;background-color:#12002B;transform:perspective(220px) rotateX(55deg);transform-origin:top;box-shadow:0 -10px 40px #FF2E97}
+h1{font-family:Monoton,cursive;font-weight:400;font-size:clamp(40px,8vw,86px);text-shadow:0 0 8px #FF2E97,0 0 26px #FF2E97;position:relative;z-index:2;margin-top:170px}
+.s{color:#2DE2E6;text-shadow:0 0 8px #2DE2E6;letter-spacing:.3em;font-size:13px;z-index:2;position:relative;margin-top:6px}`,
+body:`<div class="sun"></div><div class="grid"></div><h1>NUIT 1984</h1><div class="s">MIAMI · NÉON · CHROME</div>`},
+
+{id:"riso",fam:"retro",name:"Risographie",en:"Risograph / Riso Print / Zine",era:"1986 → revival 2015+",
+desc:"Deux encres superposées en multiplication, léger décalage de calage, grain d'impression. Le charme du fanzine.",
+use:"Événements culturels, librairies, studios, éditions indé",avoid:"Interfaces de données ou très fonctionnelles",
+keys:"risograph print, riso texture, overprint multiply, misregistration, grain, two spot colors fluorescent pink and blue, zine",
+colors:["#F4EFE6","#FF48B0","#0078BF","#FFE800"],fonts:"Archivo Black, Space Mono",
+gf:"family=Archivo+Black&family=Space+Mono:wght@400;700",
+css:`body{background:#F4EFE6;color:#0078BF;font-family:"Space Mono",monospace;min-height:100vh;padding:26px;position:relative;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(0,0,0,.22) 1px,transparent 1px);background-size:3px 3px;opacity:.35;pointer-events:none;z-index:5}
+.tag{border:2px solid #0078BF;display:inline-block;padding:4px 10px;font-size:12px;margin-bottom:16px}
+.h{position:relative}.h h1{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(50px,10vw,118px);line-height:.85;text-transform:uppercase;mix-blend-mode:multiply}
+.h .p{position:absolute;left:5px;top:4px;color:#FF48B0}
+p{max-width:36ch;margin-top:18px;font-size:13px;line-height:1.6;position:relative}
+.c{position:absolute;border-radius:50%;mix-blend-mode:multiply}`,
+body:`<div class="c" style="width:180px;height:180px;background:#FF48B0;right:40px;bottom:30px"></div><div class="c" style="width:160px;height:160px;background:#0078BF;right:120px;bottom:70px;opacity:.9"></div>
+<span class="tag">Zine n°07 · Tirage 200 ex.</span><div class="h"><h1>Encre<br>&amp; papier</h1><h1 class="p" aria-hidden="true">Encre<br>&amp; papier</h1></div>
+<p>Deux couleurs d'encre superposées, légèrement décalées, du grain partout : le charme de l'impression artisanale.</p>`},
+
+/* ───────────── ORGANIQUE & ATMOSPHÈRE ───────────── */
+{id:"aurora",fam:"org",name:"Aurora UI",en:"Aurora UI / Mesh Gradient",era:"2020 → aujourd'hui",
+desc:"Grandes taches de couleur floues qui se fondent comme une aurore boréale, souvent sur fond sombre, animées lentement.",
+use:"Landing pages SaaS et IA, héros, écrans de connexion",avoid:"Fonds d'écrans de travail (distrait)",
+keys:"aurora UI, mesh gradient, blurred color blobs, soft glow, dark background, slow ambient animation, northern lights",
+colors:["#07070F","#7B2FF7","#00D4FF","#FF4FD8","#C9C9E0"],fonts:"Sora, Satoshi, Inter",
+gf:"family=Sora:wght@400;600",
+css:`body{font-family:Sora,sans-serif;background:#07070F;color:#fff;min-height:100vh;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;padding:24px}
+.au{position:absolute;inset:-20%;background:radial-gradient(40% 35% at 30% 40%,#7B2FF7bb,transparent 70%),radial-gradient(35% 30% at 70% 35%,#00D4FFaa,transparent 70%),radial-gradient(40% 35% at 55% 72%,#FF4FD899,transparent 70%);filter:blur(40px);animation:s 18s ease-in-out infinite alternate}
+@keyframes s{to{transform:rotate(18deg) scale(1.15)}}@media(prefers-reduced-motion:reduce){.au{animation:none}}
+.c{position:relative}.bd{display:inline-block;font-size:12px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.06)}
+h1{font-size:clamp(32px,6vw,66px);font-weight:600;letter-spacing:-.03em;line-height:1.04;margin:16px 0}
+p{color:#C9C9E0;margin:0 auto 24px;max-width:40ch;font-size:15px;line-height:1.6}
+.b{display:inline-block;background:#fff;color:#07070F;padding:12px 22px;border-radius:999px;font-weight:600;font-size:14px;margin:0 4px}.g{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}`,
+body:`<div class="au"></div><div class="c"><span class="bd">✦ Nouveau · Version 3.0</span><h1>Une lumière<br>qui respire.</h1><p>Des dégradés maillés flous et lents, comme une aurore boréale derrière le contenu.</p><span class="b">Commencer</span><span class="b g">Voir la démo</span></div>`},
+
+{id:"darksaas",fam:"org",name:"SaaS sombre",en:"Dark SaaS / Linear-style",era:"2020 → aujourd'hui",
+desc:"Quasi-noir, bordures à peine visibles, halo de lumière en haut, titre en dégradé gris. Précis, technique, premium.",
+use:"Outils dev, gestion de projet, produits B2B tech",avoid:"Public grand public non technique",
+keys:"dark mode SaaS, linear style, near-black, subtle 1px borders, top radial glow, gradient headline, keyboard-first, precise",
+colors:["#08090A","#0F1011","#23252A","#5E6AD2","#F7F8F8"],fonts:"Inter, Geist, Inter Display",
+gf:"family=Inter:wght@400;500;600",
+css:`body{font-family:Inter,sans-serif;background:#08090A;color:#F7F8F8;min-height:100vh;padding:22px;text-align:center;position:relative;overflow:hidden}
+.glow{position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:700px;height:420px;background:radial-gradient(closest-side,rgba(94,106,210,.45),transparent);pointer-events:none}
+nav{display:flex;justify-content:space-between;font-size:13px;color:#8A8F98;max-width:760px;margin:0 auto 44px;position:relative}nav b{color:#F7F8F8}
+.bd{display:inline-flex;gap:8px;border:1px solid #23252A;background:#0F1011;border-radius:999px;padding:5px 12px;font-size:12px;color:#B4BCD0;position:relative}
+h1{font-size:clamp(32px,6vw,62px);font-weight:600;letter-spacing:-.04em;line-height:1.05;margin:18px auto;max-width:15ch;background:linear-gradient(180deg,#fff 30%,#8A8F98);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+p{color:#8A8F98;max-width:44ch;margin:0 auto 24px;font-size:16px;line-height:1.55;position:relative}
+.b1,.b2{padding:10px 18px;border-radius:8px;font-weight:500;font-size:14px;display:inline-block;margin:0 4px;position:relative}.b1{background:#F7F8F8;color:#08090A}.b2{border:1px solid #23252A;color:#F7F8F8}
+.pn{margin:34px auto 0;max-width:620px;border:1px solid #23252A;border-radius:12px;background:#0F1011;text-align:left;font-size:13px;position:relative}
+.r{display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid #1A1B1E;align-items:center}.r:last-child{border:0}
+.id{color:#62666D;font-family:ui-monospace,monospace;font-size:12px;width:62px}.st{width:11px;height:11px;border-radius:50%;border:2px solid #5E6AD2;flex:none}.st.dn{background:#5E6AD2}`,
+body:`<div class="glow"></div><nav><b>◆ Orbit</b><span>Produit · Tarifs · Connexion</span></nav><span class="bd">Nouveau : cycles automatiques →</span>
+<h1>Le logiciel pour planifier votre produit.</h1><p>Rapide, précis, pensé pour le clavier. Une interface sombre qui laisse toute la place au travail.</p><span class="b1">Commencer</span><span class="b2">Contacter l'équipe</span>
+<div class="pn"><div class="r"><span class="st"></span><span class="id">ORB-128</span>Refonte de l'onboarding</div><div class="r"><span class="st dn"></span><span class="id">ORB-131</span>Export CSV des listes</div><div class="r"><span class="st"></span><span class="id">ORB-140</span>Mode hors ligne</div></div>`},
+
+{id:"organic",fam:"org",name:"Organique",en:"Organic / Blob Shapes / Earthy",era:"2020 → aujourd'hui",
+desc:"Formes souples et irrégulières qui ondulent, tons terre et végétaux, serif doux. La nature dans l'interface.",
+use:"Alimentation, jardinage, écologie, bien-être, recettes",avoid:"Outils techniques et tableaux de données",
+keys:"organic shapes, morphing blobs, earthy palette sage terracotta, soft serif, natural, irregular border-radius, calm",
+colors:["#F1EDE4","#7C9A6D","#5E7D4F","#D98E5F","#24331F"],fonts:"Fraunces, Instrument Sans",
+gf:"family=Fraunces:ital,wght@0,600;1,600&family=Instrument+Sans:wght@400;600",
+css:`body{font-family:"Instrument Sans",sans-serif;background:#F1EDE4;color:#24331F;min-height:100vh;padding:30px;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+small{font-weight:600;color:#5E7D4F;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(32px,5.5vw,60px);line-height:1;letter-spacing:-.02em;margin:10px 0 14px}h1 em{color:#5E7D4F}
+p{line-height:1.6;max-width:36ch;color:#4A5A44}.btn{display:inline-block;margin-top:20px;background:#24331F;color:#F1EDE4;border-radius:999px 999px 999px 6px;padding:12px 22px;font-weight:600;font-size:14px}
+.bl{aspect-ratio:1;max-height:380px;border-radius:63% 37% 54% 46%/55% 48% 52% 45%;background:#7C9A6D;position:relative;animation:m 12s ease-in-out infinite alternate}
+.bl:after{content:"";position:absolute;inset:20%;border-radius:40% 60% 35% 65%/60% 40% 60% 40%;background:#D98E5F}
+@keyframes m{to{border-radius:40% 60% 38% 62%/45% 60% 40% 55%}}@media(prefers-reduced-motion:reduce){.bl{animation:none}}
+@media(max-width:560px){body{grid-template-columns:1fr}.bl{max-height:180px;margin:auto}}`,
+body:`<div><small>Jardin partagé</small><h1>Pousser <em>lentement</em>, ensemble.</h1><p>Des formes qui respirent, des couleurs de terre et de feuilles, une typographie douce. Rien n'est tout à fait droit.</p><span class="btn">Rejoindre le jardin</span></div><div class="bl"></div>`},
+
+{id:"doodle",fam:"org",name:"Fait main",en:"Hand-drawn / Doodle / Sketchy UI",era:"2018 → aujourd'hui",
+desc:"Bordures tremblées, écriture manuscrite, surligneur, papier ligné. Humain, imparfait, accueillant.",
+use:"Notes, todo, éducation, apps créatives, onboarding",avoid:"Finance, sécurité, interfaces très denses",
+keys:"hand-drawn UI, doodle, sketchy wobbly borders, handwriting font, highlighter marker, notebook lined paper, imperfect",
+colors:["#FFFDF5","#2A2A2A","#FFE45E","#FF8FA3","#E3ECFA"],fonts:"Caveat, Patrick Hand, Kalam",
+gf:"family=Caveat:wght@700&family=Patrick+Hand",
+css:`body{font-family:"Patrick Hand",cursive;background:#FFFDF5;background-image:linear-gradient(#E3ECFA 1px,transparent 1px);background-size:100% 30px;color:#2A2A2A;min-height:100vh;padding:26px;font-size:19px;position:relative}
+h1{font-family:Caveat,cursive;font-size:clamp(42px,7vw,70px);line-height:1;font-weight:700}
+.hl{background:linear-gradient(transparent 55%,#FFE45E 55%,#FFE45E 90%,transparent 90%)}
+.sk{border:2px solid #2A2A2A;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:14px 20px;background:#fff;max-width:360px;margin-top:18px;transform:rotate(-1deg);list-style:none;line-height:1.7}
+.sk s{opacity:.55}
+.btn{display:inline-block;border:2px solid #2A2A2A;border-radius:15px 225px 15px 255px/255px 15px 225px 15px;padding:8px 22px;background:#FF8FA3;margin-top:18px;transform:rotate(1deg)}
+.ar{position:absolute;right:40px;top:110px}`,
+body:`<h1>Mes idées <span class="hl">en vrac</span></h1><ul class="sk"><li>☑ <s>Acheter du café</s></li><li>☐ Dessiner la maquette</li><li>☐ Appeler le plombier</li></ul><span class="btn">+ Ajouter une note</span>
+<svg class="ar" width="110" height="80" viewBox="0 0 110 80" fill="none" stroke="#2A2A2A" stroke-width="2.5" stroke-linecap="round"><path d="M100 10 C 70 0, 30 20, 22 62"/><path d="M10 50 L22 64 L34 52"/></svg>`},
+
+{id:"cyber",fam:"org",name:"Cyberpunk",en:"Cyberpunk / Glitch UI",era:"Années 80 (fiction) · revival 2020",
+desc:"Jaune électrique, cyan et rouge, coins coupés, texte en glitch, HUD de science-fiction. Urbain et tendu.",
+use:"Jeux vidéo, e-sport, crypto, événements tech",avoid:"Accessibilité, publics larges",
+keys:"cyberpunk UI, glitch text, chromatic aberration, clipped corners, neon yellow cyan red, HUD, sci-fi interface",
+colors:["#0A0A12","#FCEE0A","#00F0FF","#FF003C","#E0E0E0"],fonts:"Rajdhani, Share Tech Mono, Orbitron",
+gf:"family=Rajdhani:wght@500;700&family=Share+Tech+Mono",
+css:`body{font-family:Rajdhani,sans-serif;background:#0A0A12;background-image:linear-gradient(rgba(0,255,240,.05) 1px,transparent 1px);background-size:100% 4px;color:#E0E0E0;min-height:100vh;padding:26px}
+.mo{font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.1em;color:#00F0FF}
+h1{font-size:clamp(42px,8vw,92px);font-weight:700;text-transform:uppercase;line-height:.9;color:#FCEE0A;position:relative;margin-top:10px}
+h1:before,h1:after{content:attr(data-t);position:absolute;left:0;top:0;width:100%}h1:before{color:#00F0FF;transform:translate(-3px,0);clip-path:inset(12% 0 58% 0)}h1:after{color:#FF003C;transform:translate(3px,0);clip-path:inset(62% 0 6% 0)}
+.pn{margin-top:24px;background:#FCEE0A;color:#0A0A12;padding:16px 22px;max-width:440px;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));font-weight:600;font-size:17px}
+.pn .mo{color:#0A0A12}.btn{display:inline-block;margin-top:18px;background:#00F0FF;color:#0A0A12;padding:10px 26px;font-weight:700;text-transform:uppercase;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}`,
+body:`<div class="mo">// SYS.NODE_07 · ACCÈS AUTORISÉ</div><h1 data-t="Nuit urbaine">Nuit urbaine</h1><div class="pn"><div class="mo">MISSION 0x2F</div>Récupérer les données avant 03:00. Le réseau ferme dans 42 minutes.</div><span class="btn">Lancer</span>`},
+
+{id:"game",fam:"org",name:"Ludique gamifié",en:"Playful Gamified UI / Chunky 3D buttons",era:"2016 → aujourd'hui",
+desc:"Boutons épais avec relief en bas, barres de progression, couleurs vives, typo ronde très grasse. Chaque action récompense.",
+use:"Apprentissage, habitudes, fitness, apps enfants",avoid:"Outils pro où le jeu paraît infantilisant",
+keys:"gamified UI, chunky 3D buttons, bottom border depth, progress bar, streak, rounded heavy font, bright green, playful feedback",
+colors:["#FFFFFF","#3DBE4B","#2C9A38","#4BA3F5","#FF9600"],fonts:"Nunito, Baloo 2, Feather Bold",
+gf:"family=Nunito:wght@700;800;900",
+css:`body{font-family:Nunito,sans-serif;background:#fff;color:#3C3C3C;padding:24px;min-height:100vh;display:grid;place-items:center}
+.w{width:min(430px,100%);display:grid;gap:14px}.top{display:flex;gap:12px;align-items:center;font-weight:800}
+.x{color:#AFAFAF;font-size:22px}.pr{flex:1;height:16px;background:#E5E5E5;border-radius:999px;overflow:hidden}.pr i{display:block;height:100%;width:65%;background:#3DBE4B;border-radius:999px;box-shadow:inset 0 4px 0 rgba(255,255,255,.3)}
+.fi{color:#FF9600}h2{font-weight:900;font-size:24px;margin:8px 0 4px}
+.o{border:2px solid #E5E5E5;border-bottom-width:5px;border-radius:16px;padding:14px 16px;font-weight:800;font-size:17px}.o.s{border-color:#8CC8FA;background:#E6F3FE;color:#1E7FD0}
+.cta{background:#3DBE4B;color:#fff;text-transform:uppercase;letter-spacing:.06em;font-weight:900;text-align:center;padding:14px;border-radius:16px;box-shadow:0 5px 0 #2C9A38;margin-top:6px}`,
+body:`<div class="w"><div class="top"><span class="x">✕</span><div class="pr"><i></i></div><span class="fi">★ 12</span></div><h2>Comment dit-on « pomme » en anglais ?</h2>
+<div class="o s">Apple</div><div class="o">Pear</div><div class="o">Banana</div><div class="cta">Vérifier</div></div>`}
+];
+
+/* ───── rendu ───── */
+const doc = s => `<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${s.name}</title>${s.gf ? `
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${s.gf}&display=swap">` : ""}
+<style>
+*{box-sizing:border-box;margin:0;padding:0}a{color:inherit}
+${s.css}
+</style></head>
+<body>
+${s.body}
+</body></html>`;
+
+const $ = q => document.querySelector(q);
+const esc = t => t.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let fam = "all", query = "";
+
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1600)}
+async function copy(text,msg){
+  try{await navigator.clipboard.writeText(text);toast(msg)}
+  catch(e){const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();toast(ok?msg:"Copie bloquée : ouvrez le plein écran et sélectionnez le code")}
+}
+
+function chips(){
+  const c=$("#chips");
+  const items=[["all","Tous",S.length],...FAMS.map(f=>[f[0],f[1],S.filter(s=>s.fam===f[0]).length])];
+  c.innerHTML=items.map(([id,l,n])=>`<button class="chip" data-f="${id}" aria-pressed="${fam===id}">${l}<span>${n}</span></button>`).join("");
+}
+
+function card(s){
+  return `<article class="card" id="${s.id}">
+  <div class="prev"><iframe loading="lazy" title="Exemple ${esc(s.name)}" tabindex="-1" data-id="${s.id}"></iframe><button data-open="${s.id}" aria-label="Ouvrir ${esc(s.name)} en grand"></button></div>
+  <div class="body">
+    <div class="meta"><span>${esc(s.era)}</span></div>
+    <h3>${esc(s.name)}</h3><div class="en">${esc(s.en)}</div>
+    <p class="desc">${esc(s.desc)}</p>
+    <dl><dt>Idéal pour</dt><dd>${esc(s.use)}</dd><dt>À éviter</dt><dd>${esc(s.avoid)}</dd><dt>Polices</dt><dd>${esc(s.fonts)}</dd></dl>
+    <div class="sw">${s.colors.map(c=>`<button style="background:${c}" data-hex="${c}" title="${c} · cliquer pour copier" aria-label="Copier ${c}"></button>`).join("")}</div>
+    <div class="keys">${esc(s.keys)}</div>
+    <div class="acts"><button class="btn pri" data-open="${s.id}">Plein écran</button><button class="btn" data-copy="${s.id}">Copier le HTML</button><button class="btn" data-keys="${s.id}">Copier les mots-clés</button></div>
+  </div></article>`;
+}
+
+function render(){
+  const q=query.trim().toLowerCase();
+  const match=s=>(fam==="all"||s.fam===fam)&&(!q||[s.name,s.en,s.keys,s.desc,s.use,s.era].join(" ").toLowerCase().includes(q));
+  let html="";let total=0;
+  for(const [id,label,sub] of FAMS){
+    const list=S.filter(s=>s.fam===id&&match(s));
+    if(!list.length)continue;total+=list.length;
+    html+=`<section class="fam"><div class="fam-h"><h2>${label}</h2><p>${sub}</p></div><div class="grid">${list.map(card).join("")}</div></section>`;
+  }
+  $("#list").innerHTML=html||`<p class="empty">Aucun style ne correspond à « ${esc(query)} ».</p>`;
+  document.querySelectorAll("iframe[data-id]").forEach(f=>{f.srcdoc=doc(S.find(s=>s.id===f.dataset.id))});
+}
+
+const dlg=$("#dlg");let cur=null;
+function openS(id){
+  cur=S.find(s=>s.id===id);$("#dlgT").textContent=cur.name;$("#dlgF").srcdoc=doc(cur);
+  setW("100%");
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+}
+function setW(w){$("#dlgF").style.width=w;document.querySelectorAll(".sizes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w))}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.f){fam=t.dataset.f;chips();render();return}
+  if(t.dataset.open){openS(t.dataset.open);return}
+  if(t.dataset.copy){copy(doc(S.find(s=>s.id===t.dataset.copy)),"HTML copié");return}
+  if(t.dataset.keys){copy(S.find(s=>s.id===t.dataset.keys).keys,"Mots-clés copiés");return}
+  if(t.dataset.hex){copy(t.dataset.hex,t.dataset.hex+" copié");return}
+  if(t.dataset.w){setW(t.dataset.w);return}
+});
+$("#dlgClose").onclick=()=>dlg.close();
+$("#dlgCopy").onclick=()=>cur&&copy(doc(cur),"HTML copié");
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+$("#q").addEventListener("input",e=>{query=e.target.value;render()});
+
+$("#n").textContent=S.length;
+chips();render();
+</script>
