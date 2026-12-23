@@ -80,12 +80,38 @@ dialog::backdrop{background:rgba(10,12,16,.6)}
 .sizes button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .stage{flex:1;background:var(--soft);display:flex;justify-content:center;overflow:auto}
 .stage iframe{border:0;width:100%;height:100%;background:#fff;transition:width .2s}
+#pdlg{width:min(760px,96vw);height:auto;max-height:90vh}
+#pdlg .dlg{max-height:90vh}
+.pbody{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.pbody p{margin:0;color:var(--muted);font-size:13px}
+#pTxt{margin:0;white-space:pre-wrap;word-break:break-word;font:12.5px/1.6 var(--f-mono);background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;max-height:60vh;overflow:auto}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1}
 footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 footer a{color:var(--muted)}
 @media (max-width:760px){header.hero{grid-template-columns:1fr;padding-top:28px;gap:14px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ───── Animations ───── */
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}}
+@keyframes dlgIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
+@keyframes sheen{to{background-position:-300% 0}}
+header.hero .brand,header.hero .eyebrow,header.hero h1,header.hero .intro,.bar{animation:up .75s cubic-bezier(.2,.7,.2,1) both}
+header.hero .eyebrow{animation-delay:.07s}header.hero h1{animation-delay:.14s}header.hero .intro{animation-delay:.26s}.bar{animation-delay:.36s}
+h1 .count{background:linear-gradient(90deg,var(--accent) 0%,#FF5A5F 25%,#FFC233 50%,#2EE59D 75%,var(--accent) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s linear infinite;font-variant-numeric:tabular-nums;display:inline-block;min-width:1.15em}
+.bar{transition:box-shadow .3s}.bar.stuck{box-shadow:0 10px 24px -18px rgba(0,0,0,.45)}
+.search input{transition:border-color .2s,box-shadow .2s}.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.chip,.btn{transition:background-color .2s,color .2s,border-color .2s,transform .15s}
+.chip:hover{border-color:var(--ink)}.chip:active,.btn:active{transform:scale(.95)}
+.sw button{transition:transform .18s cubic-bezier(.3,1.6,.5,1)}.sw button:hover{transform:translateY(-2px) scale(1.12)}
+.card{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(10,12,20,.35);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.prev iframe{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.card:hover .prev iframe{transform:scale(.625)}
+.js-anim .card,.js-anim .fam-h{opacity:0;transform:translateY(26px)}
+.js-anim .card.in,.js-anim .fam-h.in{opacity:1;transform:none;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s;transition-delay:var(--d,0s)}
+.js-anim .card.in:hover{transform:translateY(-4px);transition-delay:0s}
+dialog[open]{animation:dlgIn .34s cubic-bezier(.2,.8,.2,1)}dialog[open]::backdrop{animation:fade .3s ease}
+.toast{transform:translate(-50%,12px);transition:opacity .2s,transform .35s cubic-bezier(.2,.8,.2,1)}.toast.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{transition:none!important;animation:none!important}.js-anim .card,.js-anim .fam-h{opacity:1!important;transform:none!important}}
 </style>
 
 <div class="wrap" id="top">
@@ -93,7 +119,7 @@ footer a{color:var(--muted)}
     <div>
       <a class="brand" href="#top" aria-label="Atlas, retour en haut"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M9.2 24.5 16 7.5l6.8 17" fill="none" stroke="var(--accent-ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="11.6" y="17.2" width="2.6" height="2.6" rx=".6" fill="#FF5A5F"/><rect x="14.7" y="17.2" width="2.6" height="2.6" rx=".6" fill="#FFC233"/><rect x="17.8" y="17.2" width="2.6" height="2.6" rx=".6" fill="#2EE59D"/></svg><b>Atlas</b><small>par Benross</small></a>
       <div class="eyebrow">Référence de design · Décembre 2026</div>
-      <h1>Atlas des <span class="count" id="n">38</span> styles web</h1>
+      <h1>Atlas des <span class="count" id="n">60</span> styles web</h1>
     </div>
     <p class="intro">Chaque fiche montre un <b>exemple HTML live</b>, la palette, les polices et les <b>mots-clés anglais</b> à utiliser pour chercher des références ou décrire le style à une IA. Cliquez sur un aperçu pour l'ouvrir en grand, puis copiez le HTML pour partir de là.</p>
   </header>
@@ -128,11 +154,20 @@ footer a{color:var(--muted)}
           <button class="btn" data-w="768px" aria-pressed="false">Tablette</button>
           <button class="btn" data-w="390px" aria-pressed="false">Mobile</button>
         </div>
-        <button class="btn" id="dlgCopy">Copier le HTML</button>
+        <button class="btn" id="dlgPrompt">Prompt</button><button class="btn" id="dlgCopy">Copier le HTML</button>
         <button class="btn pri" id="dlgClose">Fermer</button>
       </div>
     </div>
     <div class="stage"><iframe id="dlgF" title="Aperçu du style"></iframe></div>
+  </div>
+</dialog>
+<dialog id="pdlg" aria-label="Prompt pour une IA">
+  <div class="dlg">
+    <div class="dlg-h">
+      <strong id="pT"></strong>
+      <div class="acts"><button class="btn" id="pCopy">Copier le prompt</button><button class="btn pri" id="pClose">Fermer</button></div>
+    </div>
+    <div class="pbody"><p>Collez ce prompt dans ChatGPT, Claude, v0 ou un autre outil. Remplacez la dernière ligne par votre propre sujet.</p><pre id="pTxt"></pre></div>
   </div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -142,7 +177,7 @@ const FAMS = [
   ["min","Minimal & fonctionnel","Clarté, grille, lisibilité. La base de la plupart des applications."],
   ["bold","Audacieux & expressif","Pour se démarquer : contrastes forts, typographie qui crie, règles cassées."],
   ["depth","Profondeur & matière","Verre, relief, argile, objets 3D : l'interface comme matériau."],
-  ["retro","Rétro & nostalgie","Des années 1920 à 2010, chaque époque a son langage visuel."],
+  ["retro","Rétro & nostalgie","De 1890 à 2010, chaque époque a son langage visuel."],
   ["org","Organique & atmosphère","Lumière, formes douces, traces de la main."]
 ];
 
@@ -269,6 +304,82 @@ body:`<div><div class="eb">GUIDE PRATIQUE</div><h1>Comprendre,<br><em>pas à pas
 <div class="fig"><svg viewBox="0 0 200 200"><g stroke="#1E1A16" stroke-width="1.6" stroke-linejoin="round"><polygon points="100,50 150,75 100,100 50,75" fill="#FB8B4B"/><polygon points="50,75 100,100 100,155 50,130" fill="#E8590C"/><polygon points="100,100 150,75 150,130 100,155" fill="#C2410C"/><polygon points="80,60 130,85 130,92 80,67" fill="#F7F3EC"/></g>
 <g stroke="#1E1A16" stroke-width="1" fill="none" stroke-dasharray="3 3"><polyline points="150,75 172,50 192,50"/><polyline points="50,130 30,160 10,160"/><line x1="100" y1="155" x2="100" y2="190"/></g>
 <circle cx="150" cy="75" r="3" fill="#E8590C" stroke="#1E1A16"/><circle cx="50" cy="130" r="3" fill="#E8590C" stroke="#1E1A16"/><text x="176" y="45">01</text><text x="10" y="174">02</text></svg></div>`},
+
+{id:"japandi",fam:"min",name:"Japandi",en:"Japandi / Wabi-sabi Minimal",era:"2018 → aujourd'hui",
+desc:"Le croisement du minimalisme japonais et scandinave : bois clair, papier, encre, beaucoup de vide et un seul sceau rouge.",
+use:"Artisanat, céramique, thé, architecture, hôtellerie",avoid:"Produits bruyants, promotions, contenus denses",
+keys:"japandi, wabi-sabi, japanese scandinavian minimalism, rice paper, vertical text, natural wood tones, ink black, single red seal",
+colors:["#F3EFE7","#2B2824","#B8A58A","#8C9A84","#B23A2B"],fonts:"Shippori Mincho, Zen Kaku Gothic New",
+gf:"family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500",
+css:`body{font-family:"Zen Kaku Gothic New",sans-serif;background:#F3EFE7;color:#2B2824;min-height:100vh;padding:36px;display:grid;grid-template-columns:auto 1fr 1fr;gap:40px;align-items:center}
+.v{writing-mode:vertical-rl;font-family:"Shippori Mincho",serif;font-size:13px;letter-spacing:.5em;color:#8C7F6E;border-left:1px solid #D8CFC0;padding-left:14px;height:240px}
+h1{font-family:"Shippori Mincho",serif;font-weight:500;font-size:clamp(30px,4.6vw,54px);line-height:1.2;letter-spacing:.02em}
+p{color:#6B6358;font-size:14px;line-height:1.9;margin:18px 0 26px;max-width:30ch}
+a{font-size:13px;letter-spacing:.2em;text-decoration:none;border-bottom:1px solid #2B2824;padding-bottom:6px}
+.o{aspect-ratio:1;width:100%;max-width:300px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#D6C7AE,#B8A58A 70%);position:relative;margin:auto}
+.o:after{content:"";position:absolute;width:34px;height:34px;background:#B23A2B;right:6%;bottom:8%;border-radius:4px}
+@media(max-width:560px){body{grid-template-columns:1fr;gap:20px}.v{writing-mode:horizontal-tb;height:auto;border:0;padding:0}.o{max-width:160px}}`,
+body:`<div class="v">静けさ · 季節</div><div><h1>Le calme<br>des choses simples.</h1><p>Bois clair, papier, une touche d'encre et beaucoup de vide. Un minimalisme chaleureux qui laisse respirer chaque objet.</p><a href="#">Voir l'atelier</a></div><div class="o"></div>`},
+
+{id:"dense",fam:"min",name:"Interface dense",en:"Data-dense UI / Enterprise Dashboard",era:"Terminaux financiers 1980 → outils pro",
+desc:"Un maximum d'information par pixel : tableaux compacts, chiffres alignés, petites polices, couleur réservée aux signaux.",
+use:"Back-offices, finance, monitoring, admin, analytics",avoid:"Grand public, premières visites, mobile",
+keys:"data-dense UI, enterprise dashboard, compact table, tabular numbers, small type, status colors only, sidebar navigation, power user",
+colors:["#F7F8FA","#FFFFFF","#1F2328","#0969DA","#1A7F37","#CF222E"],fonts:"IBM Plex Sans, IBM Plex Mono, Inter",
+gf:"family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600",
+css:`body{font-family:"IBM Plex Sans",sans-serif;font-size:12px;background:#F7F8FA;color:#1F2328;min-height:100vh;display:grid;grid-template-columns:150px 1fr}
+aside{background:#1F2328;color:#C9D1D9;padding:12px 10px;display:grid;align-content:start;gap:2px}aside b{color:#fff;margin-bottom:10px;font-size:13px}aside span{padding:5px 8px;border-radius:4px}aside .on{background:#30363D;color:#fff}
+main{padding:12px;display:grid;gap:10px;align-content:start;min-width:0}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.k div{background:#fff;border:1px solid #D0D7DE;border-radius:4px;padding:8px 10px}.k small{color:#656D76;display:block}.k b{font:600 18px "IBM Plex Mono",monospace}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #D0D7DE;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:600;color:#656D76;background:#F6F8FA;padding:5px 8px;border-bottom:1px solid #D0D7DE}td{padding:5px 8px;border-bottom:1px solid #EAEEF2}
+.n{font-family:"IBM Plex Mono",monospace;text-align:right}.up{color:#1A7F37}.dn{color:#CF222E}.p{display:inline-block;padding:0 6px;border-radius:9px;font-size:11px;background:#DDF4FF;color:#0969DA}
+@media(max-width:560px){body{grid-template-columns:1fr}aside{display:none}.k{grid-template-columns:repeat(2,1fr)}}`,
+body:`<aside><b>▤ Console</b><span class="on">Vue d'ensemble</span><span>Commandes</span><span>Stocks</span><span>Clients</span><span>Rapports</span><span>Réglages</span></aside>
+<main><div class="k"><div><small>Revenu (24 h)</small><b>48 210</b></div><div><small>Commandes</small><b>1 204</b></div><div><small>Panier moyen</small><b>40,04</b></div><div><small>Retours</small><b class="dn">2,1 %</b></div></div>
+<table><tr><th>Réf.</th><th>Client</th><th>Statut</th><th class="n">Montant</th><th class="n">Δ %</th></tr>
+<tr><td>#88412</td><td>Atelier Rive</td><td><span class="p">Expédiée</span></td><td class="n">1 240,00</td><td class="n up">+4,2</td></tr>
+<tr><td>#88411</td><td>Studio Nord</td><td><span class="p">En cours</span></td><td class="n">312,50</td><td class="n dn">−1,8</td></tr>
+<tr><td>#88409</td><td>Maison Lune</td><td><span class="p">Expédiée</span></td><td class="n">89,90</td><td class="n up">+0,6</td></tr>
+<tr><td>#88407</td><td>Café Mérou</td><td><span class="p">Payée</span></td><td class="n">2 015,00</td><td class="n up">+12,1</td></tr>
+<tr><td>#88402</td><td>Imprimerie 9</td><td><span class="p">En cours</span></td><td class="n">640,00</td><td class="n dn">−3,4</td></tr></table></main>`},
+
+{id:"mono",fam:"min",name:"Monochrome",en:"Monochrome / Black & White High Contrast",era:"Intemporel",
+desc:"Noir, blanc, et c'est tout. Contraste maximal, images en niveaux de gris, typo grasse. Élégant et radical.",
+use:"Mode, photographie, architecture, marques de luxe",avoid:"Interfaces qui ont besoin de couleurs pour signaler des états",
+keys:"monochrome, black and white, high contrast, grayscale imagery, bold sans serif, inverted sections, stark, no color",
+colors:["#FFFFFF","#000000","#8A8A8A","#E5E5E5"],fonts:"Archivo, Neue Montreal, Helvetica Now",
+gf:"family=Archivo:wght@400;800",
+css:`body{font-family:Archivo,sans-serif;background:#fff;color:#000;min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.l{padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+nav{display:flex;justify-content:space-between;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+h1{font-weight:800;font-size:clamp(40px,7.5vw,96px);line-height:.88;letter-spacing:-.04em;text-transform:uppercase}
+p{font-size:14px;max-width:34ch;line-height:1.5}
+.r{background:#000;color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;position:relative;overflow:hidden}
+.ph{position:absolute;inset:0;background:radial-gradient(circle at 60% 35%,#8A8A8A 0 18%,transparent 19%),linear-gradient(160deg,#3a3a3a,#000 70%)}
+.r span{position:relative;font-size:12px;letter-spacing:.2em}.b{align-self:flex-start;border:1px solid #fff;padding:10px 18px;text-transform:uppercase}
+@media(max-width:560px){body{grid-template-columns:1fr}.r{min-height:220px}}`,
+body:`<div class="l"><nav><b>Noir/Blanc</b><span>Collection · Index</span></nav><h1>Sans<br>aucune<br>couleur.</h1><p>Le monochrome retire la couleur pour ne garder que la forme, la lumière et le contraste.</p></div>
+<div class="r"><div class="ph"></div><span>AUTOMNE — HIVER</span><span class="b">Voir la série</span></div>`},
+
+{id:"docs",fam:"min",name:"Documentation",en:"Docs UI / Developer Documentation",era:"2015 → aujourd'hui",
+desc:"Navigation latérale, sommaire à droite, blocs de code, encadrés d'avertissement. La lisibilité avant tout.",
+use:"Docs techniques, API, bases de connaissances, wikis",avoid:"Landing pages marketing",
+keys:"documentation site, three-column docs layout, sidebar nav, table of contents, code block, callout admonition, breadcrumb, readable line length",
+colors:["#FFFFFF","#0F172A","#64748B","#0EA5E9","#F1F5F9"],fonts:"Inter, JetBrains Mono",
+gf:"family=Inter:wght@400;600&family=JetBrains+Mono:wght@400",
+css:`body{font-family:Inter,sans-serif;background:#fff;color:#0F172A;min-height:100vh;display:grid;grid-template-columns:180px minmax(0,1fr) 150px;font-size:14px}
+nav{border-right:1px solid #E2E8F0;padding:18px 14px;font-size:13px;display:grid;align-content:start;gap:4px;color:#64748B}nav b{color:#0F172A;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin:10px 0 4px}nav .on{color:#0EA5E9;font-weight:600;border-left:2px solid #0EA5E9;padding-left:8px;margin-left:-10px}
+article{padding:22px 28px;max-width:640px}.bc{font-size:12px;color:#64748B}h1{font-size:28px;letter-spacing:-.02em;margin:6px 0 10px}p{color:#334155;line-height:1.7;margin-bottom:14px}
+code{font-family:"JetBrains Mono",monospace;font-size:12.5px;background:#F1F5F9;padding:1px 5px;border-radius:4px}
+pre{background:#0F172A;color:#E2E8F0;font:12.5px/1.6 "JetBrains Mono",monospace;padding:14px;border-radius:8px;margin-bottom:14px;overflow:auto}pre i{color:#7DD3FC;font-style:normal}
+.call{border-left:3px solid #0EA5E9;background:#F0F9FF;padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;color:#075985}
+.toc{padding:22px 12px;font-size:12px;color:#64748B;display:grid;align-content:start;gap:6px}.toc b{color:#0F172A}
+@media(max-width:700px){body{grid-template-columns:1fr}nav,.toc{display:none}}`,
+body:`<nav><b>Démarrer</b><span>Introduction</span><span class="on">Installation</span><span>Configuration</span><b>Guides</b><span>Authentification</span><span>Webhooks</span></nav>
+<article><div class="bc">Docs › Démarrer</div><h1>Installation</h1><p>Installez le paquet avec votre gestionnaire habituel, puis importez le client dans votre projet.</p>
+<pre><i>$</i> npm install atlas-client</pre><p>Le client lit la variable <code>ATLAS_KEY</code> au démarrage.</p><div class="call"><b>Note :</b> ne publiez jamais votre clé dans un dépôt public.</div></article>
+<div class="toc"><b>Sur cette page</b><span>Prérequis</span><span>Installation</span><span>Vérifier</span></div>`},
 
 /* ───────────── AUDACIEUX & EXPRESSIF ───────────── */
 {id:"neubrutal",fam:"bold",name:"Néo-brutalisme",en:"Neubrutalism / Neo-brutalism",era:"2021 → aujourd'hui",
@@ -413,6 +524,72 @@ for(var l=0;l<5;l++){x.fillStyle=C[l];for(var r=0;r<A[l].length;r++)if(/[^ ]/.te
 L();if(document.fonts)document.fonts.ready.then(L);requestAnimationFrame(f)})();
 <\/script>`},
 
+{id:"popart",fam:"bold",name:"Pop art / BD",en:"Pop Art / Comic Book",era:"1955–1970 · revival constant",
+desc:"Trames de points Ben-Day, contours noirs épais, bulles, onomatopées et couleurs primaires. L'énergie de la bande dessinée.",
+use:"Événements, marques fun, campagnes, jeux",avoid:"Contenus sérieux, interfaces de travail",
+keys:"pop art, comic book style, ben-day halftone dots, speech bubble, onomatopoeia, thick black outlines, primary colors, lichtenstein inspired",
+colors:["#FFE600","#E4002B","#0057B8","#FFFFFF","#111111"],fonts:"Bangers, Comic Neue, Luckiest Guy",
+gf:"family=Bangers&family=Comic+Neue:wght@700",
+css:`body{font-family:"Comic Neue",sans-serif;font-weight:700;background:#FFE600;background-image:radial-gradient(#E4002B 28%,transparent 30%);background-size:14px 14px;color:#111;min-height:100vh;padding:26px;position:relative;overflow:hidden}
+.pn{background:#fff;border:5px solid #111;padding:22px;max-width:470px;box-shadow:10px 10px 0 #111;position:relative;z-index:2}
+h1{font-family:Bangers,cursive;font-weight:400;font-size:clamp(40px,7vw,78px);line-height:.95;letter-spacing:.03em;color:#0057B8;-webkit-text-stroke:2px #111;text-shadow:4px 4px 0 #111}
+.bu{position:relative;background:#fff;border:4px solid #111;border-radius:50%;padding:22px 28px;margin:20px 0 10px 30px;max-width:280px;text-align:center;font-size:16px}
+.bu:after{content:"";position:absolute;left:34px;bottom:-30px;border:12px solid transparent;border-top:20px solid #111}
+.boom{position:absolute;right:30px;bottom:30px;width:170px;height:170px;background:#E4002B;clip-path:polygon(50% 0,61% 30%,95% 18%,74% 46%,100% 62%,68% 66%,76% 100%,50% 76%,24% 100%,32% 66%,0 62%,26% 46%,5% 18%,39% 30%);display:grid;place-items:center;font:400 38px Bangers,cursive;color:#FFE600}`,
+body:`<div class="pn"><h1>Bam ! Le web en BD</h1><div class="bu">Des points, des bulles et beaucoup de bruit !</div></div><div class="boom">POW!</div>`},
+
+{id:"grunge",fam:"bold",name:"Grunge / Collage",en:"Grunge Collage / Photocopy Punk",era:"1990–1998 · revival 2020+",
+desc:"Papier déchiré, ruban adhésif, typo machine à écrire, photocopie sale et lettres découpées. Le fanzine punk et les magazines rock des années 90.",
+use:"Musique, streetwear, festivals, art",avoid:"E-commerce, formulaires, accessibilité",
+keys:"grunge collage, photocopy texture, torn paper, masking tape, typewriter font, ransom note letters, xerox punk zine, 90s",
+colors:["#E8E2D4","#1A1A1A","#C1272D","#F2E8C9","#6B6B6B"],fonts:"Special Elite, Anton, Courier Prime",
+gf:"family=Special+Elite&family=Anton",
+css:`body{font-family:"Special Elite",monospace;background:#E8E2D4;color:#1A1A1A;min-height:100vh;padding:28px;position:relative;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),radial-gradient(circle at 80% 20%,rgba(0,0,0,.15),transparent 40%);pointer-events:none}
+.rn{display:flex;flex-wrap:wrap;gap:4px;max-width:520px}
+.rn span{font-family:Anton,sans-serif;font-size:clamp(34px,6vw,64px);line-height:1;padding:2px 8px;text-transform:uppercase}
+.a{background:#1A1A1A;color:#E8E2D4;transform:rotate(-3deg)}.b{background:#C1272D;color:#fff;transform:rotate(2deg)}.c{background:#F2E8C9;border:1px solid #1A1A1A;transform:rotate(-1deg)}.d{background:#fff;transform:rotate(4deg)}
+.wr{position:relative;max-width:330px;margin-top:34px;transform:rotate(-2deg)}
+.pa{background:#F2E8C9;padding:30px 20px 18px;clip-path:polygon(0 3%,8% 0,20% 4%,35% 1%,52% 3%,70% 0,86% 4%,100% 1%,99% 96%,85% 100%,66% 97%,48% 100%,30% 96%,14% 100%,0 97%);font-size:14px;line-height:1.6}
+.tp{position:absolute;width:110px;height:28px;background:rgba(240,230,170,.8);top:-12px;left:38%;transform:rotate(-6deg);z-index:2}
+.st{position:absolute;right:40px;top:40px;border:3px solid #C1272D;color:#C1272D;padding:6px 14px;font-family:Anton,sans-serif;font-size:22px;transform:rotate(12deg);opacity:.85}`,
+body:`<div class="st">ÉDITION 03</div><div class="rn"><span class="a">Bruit</span><span class="b">de</span><span class="c">fond</span><span class="d">90</span></div>
+<div class="wr"><div class="tp"></div><div class="pa">Photocopié trop de fois, scotché au mur, tapé à la machine. Le collage grunge assume la saleté et l'urgence.</div></div>`},
+
+{id:"duotone",fam:"bold",name:"Duotone",en:"Duotone / Two-color Gradient Map",era:"2016 → aujourd'hui",
+desc:"Images et fonds réduits à deux couleurs vives qui se répondent. Une identité forte avec presque rien.",
+use:"Campagnes, playlists, événements, couvertures",avoid:"Photos de produit où la vraie couleur compte",
+keys:"duotone, two-color gradient map, mix-blend-mode, bold contrasting pair, pink and blue, image overlay, playlist cover style",
+colors:["#1E22AA","#FF4D8D","#FFE0EC","#0D0F4D"],fonts:"Archivo Black, Inter",
+gf:"family=Archivo+Black&family=Inter:wght@400;600",
+css:`body{font-family:Inter,sans-serif;background:#1E22AA;color:#FFE0EC;min-height:100vh;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.im{aspect-ratio:1;width:100%;max-width:380px;position:relative;background:#FF4D8D;overflow:hidden;isolation:isolate}
+.ph{position:absolute;inset:0;background:radial-gradient(circle at 50% 36%,#fff 0 16%,transparent 17%),radial-gradient(ellipse 42% 34% at 50% 100%,#fff 0 99%,transparent 100%),linear-gradient(135deg,#aaa,#111);mix-blend-mode:multiply}
+.im:after{content:"";position:absolute;inset:0;background:#1E22AA;mix-blend-mode:lighten}
+h1{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(40px,7vw,86px);line-height:.9;color:#FF4D8D;text-transform:uppercase}
+p{margin:16px 0 22px;max-width:34ch;line-height:1.55}.b{display:inline-block;background:#FF4D8D;color:#1E22AA;font-weight:600;padding:12px 22px;border-radius:999px}
+@media(max-width:560px){body{grid-template-columns:1fr}.im{max-width:200px}}`,
+body:`<div class="im"><div class="ph"></div></div><div><h1>Deux<br>couleurs<br>suffisent.</h1><p>Le duotone remplace les ombres et les lumières d'une image par deux teintes franches.</p><span class="b">Écouter la sélection</span></div>`},
+
+{id:"fashion",fam:"bold",name:"Éditorial mode",en:"Fashion Editorial / Luxury Magazine",era:"Presse mode 1950 → web aujourd'hui",
+desc:"Didone géant au contraste extrême, italiques, photo pleine hauteur et beaucoup d'air. Le langage des couvertures de magazines de mode.",
+use:"Mode, beauté, joaillerie, lookbooks, portfolios photo",avoid:"Interfaces fonctionnelles, petits écrans chargés",
+keys:"fashion editorial, luxury magazine layout, high-contrast didone serif, italic, full-bleed photo, oversized masthead, generous whitespace, magazine cover style",
+colors:["#F6F1EB","#111111","#B08D57","#D9CFC4"],fonts:"Bodoni Moda, Jost, Didot",
+gf:"family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Jost:wght@400;500",
+css:`body{font-family:Jost,sans-serif;background:#F6F1EB;color:#111;min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.t{padding:26px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.m{font-family:"Bodoni Moda",serif;font-weight:700;font-size:clamp(46px,8vw,104px);line-height:.85;letter-spacing:-.03em}
+.is{font-size:11px;letter-spacing:.3em;text-transform:uppercase;display:flex;justify-content:space-between;border-top:1px solid #111;padding-top:8px}
+h2{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:clamp(24px,3.4vw,38px);line-height:1.1}
+p{font-size:13px;line-height:1.7;max-width:34ch;color:#444;margin-top:10px}
+.ph{background:linear-gradient(180deg,#D9CFC4,#B08D57);position:relative;overflow:hidden}
+.ph:before{content:"";position:absolute;left:28%;right:28%;top:30%;bottom:0;border-radius:50% 50% 0 0/22% 22% 0 0;background:linear-gradient(#2a2420,#111)}
+.ph:after{content:"";position:absolute;left:39%;width:22%;aspect-ratio:1;top:12%;border-radius:50%;background:#E8D9C6}
+.ph span{position:absolute;bottom:16px;left:16px;font-size:10px;letter-spacing:.25em;color:#fff;z-index:2}
+@media(max-width:560px){body{grid-template-columns:1fr}.ph{min-height:220px}}`,
+body:`<div class="t"><div class="m">MAISON</div><div><h2>L'hiver en<br>noir et or</h2><p>Une typographie à fort contraste, des italiques élégantes, une photographie pleine page. Le luxe, c'est l'espace.</p></div><div class="is"><span>N° 214</span><span>Décembre 2026</span><span>12 €</span></div></div><div class="ph"><span>PHOTOGRAPHIE · STUDIO</span></div>`},
+
 /* ───────────── PROFONDEUR & MATIÈRE ───────────── */
 {id:"glass",fam:"depth",name:"Glassmorphisme",en:"Glassmorphism / Frosted Glass",era:"2020 → aujourd'hui",
 desc:"Panneaux translucides dépolis (backdrop-filter) posés sur des formes colorées. Donne une sensation de couches.",
@@ -509,6 +686,82 @@ body:`<div><small>Infrastructure</small><h1>Le monde vu à 30°.</h1><p>L'isomé
 <svg viewBox="0 0 320 250"><defs><g id="c" stroke="#1F2A44" stroke-width="1.5" stroke-linejoin="round"><polygon points="0,0 40,-20 80,0 40,20" fill="currentColor"/><polygon points="0,0 40,20 40,70 0,50" fill="currentColor"/><polygon points="0,0 40,20 40,70 0,50" fill="#000" fill-opacity=".14"/><polygon points="40,20 80,0 80,50 40,70" fill="currentColor"/><polygon points="40,20 80,0 80,50 40,70" fill="#000" fill-opacity=".3"/></g></defs>
 <polygon points="160,95 300,165 160,235 20,165" fill="#E3E9F6" stroke="#C9D3E8"/>
 <use href="#c" x="120" y="100" color="#5B8DEF"/><use href="#c" x="120" y="50" color="#EF6F6C"/><use href="#c" x="80" y="120" color="#7BD389"/><use href="#c" x="160" y="120" color="#F2A65A"/></svg>`},
+
+{id:"paper",fam:"depth",name:"Papier découpé",en:"Paper Cut / Layered Paper",era:"2017 → aujourd'hui",
+desc:"Couches de papier superposées avec ombres portées douces, collines arrondies, couleurs en dégradé de profondeur. Artisanal et en relief.",
+use:"Illustrations de héros, enfants, voyages, saisons",avoid:"Interfaces qui doivent rester plates et rapides",
+keys:"paper cut art, layered paper, stacked paper shadows, rounded hills, depth layers, craft, diorama, tonal gradient",
+colors:["#FDF3E1","#F7B267","#F4845F","#F25C54","#3D405B"],fonts:"Lexend, Quicksand",
+gf:"family=Lexend:wght@400;700",
+css:`body{font-family:Lexend,sans-serif;background:#FDF3E1;color:#3D405B;min-height:100vh;position:relative;overflow:hidden;padding:28px}
+.l{position:absolute;border-radius:50% 50% 0 0;filter:drop-shadow(0 -6px 8px rgba(61,64,91,.25))}
+.l1{bottom:-12%;height:60%;left:-10%;right:-10%;background:#F7B267}.l2{bottom:-20%;height:52%;background:#F4845F;left:-30%;right:25%}.l3{bottom:-26%;height:44%;background:#F25C54;left:30%;right:-30%}.l4{bottom:-16%;height:26%;background:#3D405B;left:-10%;right:-10%}
+.sun{position:absolute;right:16%;top:14%;width:90px;height:90px;border-radius:50%;background:#FFF;box-shadow:0 6px 14px rgba(61,64,91,.2)}
+.c{position:relative;z-index:2;max-width:380px}h1{font-size:clamp(30px,5vw,54px);font-weight:700;line-height:1.02}
+p{margin:12px 0 18px;line-height:1.6}.b{display:inline-block;background:#3D405B;color:#FDF3E1;padding:11px 22px;border-radius:999px;box-shadow:0 4px 0 #23253A}`,
+body:`<div class="sun"></div><div class="l l1"></div><div class="l l2"></div><div class="l l3"></div><div class="l l4"></div>
+<div class="c"><h1>Couche après couche.</h1><p>Des collines de papier empilées, chacune avec son ombre. La profondeur sans 3D.</p><span class="b">Partir en voyage</span></div>`},
+
+{id:"holo",fam:"depth",name:"Holographique",en:"Holographic / Iridescent Foil",era:"1990 · revival 2019+",
+desc:"Reflets irisés qui changent de teinte comme une carte holographique ou un film métallisé. Brillant, futuriste, collectionnable.",
+use:"Cartes de membre, collectibles, cosmétiques, packaging, invitations",avoid:"Fonds de texte long, interfaces sobres",
+keys:"holographic, iridescent foil, rainbow sheen, conic gradient, shimmering card, pearlescent, pastel chrome, collectible card, hue shift",
+colors:["#0E0B16","#B4F8FF","#FFB8F2","#C9B6FF","#FFF6B8"],fonts:"Syne, Space Grotesk",
+gf:"family=Syne:wght@500;800",
+css:`body{font-family:Syne,sans-serif;background:#0E0B16;color:#fff;min-height:100vh;display:grid;place-items:center;padding:24px}
+.c{width:min(300px,100%);aspect-ratio:5/7;border-radius:20px;padding:20px;position:relative;overflow:hidden;color:#1A1424;display:flex;flex-direction:column;justify-content:space-between;background:conic-gradient(from 210deg at 30% 30%,#B4F8FF,#C9B6FF,#FFB8F2,#FFF6B8,#B4F8FF);box-shadow:0 20px 60px rgba(201,182,255,.35);animation:h 6s ease-in-out infinite alternate;transform:rotate(-4deg)}
+.c:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 18px,rgba(255,255,255,.55) 22px,rgba(255,255,255,0) 30px);mix-blend-mode:overlay}
+.c *{position:relative}@keyframes h{to{filter:hue-rotate(70deg)}}@media(prefers-reduced-motion:reduce){.c{animation:none}}
+.t{display:flex;justify-content:space-between;font-size:12px;font-weight:500}h1{font-weight:800;font-size:44px;line-height:.9;letter-spacing:-.03em}
+.ch{width:44px;height:34px;border-radius:6px;background:linear-gradient(135deg,#fff,#c9c9c9);border:1px solid rgba(0,0,0,.2)}`,
+body:`<div class="c"><div class="t"><span>ÉDITION LIMITÉE</span><span>#007</span></div><div class="ch"></div><h1>Prisme<br>Pass</h1><div class="t"><span>Membre fondateur</span><span>2026</span></div></div>`},
+
+{id:"spatial",fam:"depth",name:"Interface spatiale",en:"Spatial UI / Mixed Reality Windows",era:"2023 → aujourd'hui",
+desc:"Fenêtres de verre flottantes avec profondeur, coins très arrondis et texte bien lisible, posées sur un décor réel flou. L'interface de la réalité mixte.",
+use:"Démos XR, apps immersives, concepts produits futuristes",avoid:"Sites classiques où la profondeur n'apporte rien",
+keys:"spatial UI, visionOS inspired, floating glass windows, depth and parallax, ornament toolbar, blurred real-world background, large rounded corners",
+colors:["#8FA0B2","#B9B0A2","#FFFFFF","#4A4239"],fonts:"Inter, SF Pro",
+gf:"family=Inter:wght@400;600",
+css:`body{font-family:Inter,sans-serif;min-height:100vh;color:#fff;background:linear-gradient(180deg,#8FA0B2 0%,#B9B0A2 55%,#6F6457 56%,#4A4239 100%);display:grid;place-items:center;padding:24px 24px 80px;perspective:900px;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.35),transparent 30%),radial-gradient(circle at 80% 70%,rgba(0,0,0,.25),transparent 40%);filter:blur(10px)}
+.st{position:relative;display:flex;gap:16px;align-items:center;transform-style:preserve-3d}
+.w{background:rgba(128,128,128,.32);backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%);border:1px solid rgba(255,255,255,.35);border-radius:32px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.3);width:min(320px,80vw)}
+.main{position:relative}
+.side{width:150px;transform:rotateY(22deg) translateZ(-40px);padding:16px;display:grid;gap:10px;font-size:13px}.side span{padding:8px 12px;border-radius:999px}.side .on{background:rgba(255,255,255,.25)}
+h2{font-size:22px;font-weight:600;margin-bottom:6px}p{font-size:13px;opacity:.85;line-height:1.5}
+.ph{height:120px;border-radius:20px;margin:14px 0;background:linear-gradient(135deg,#F2B48C,#8B5E83)}
+.orn{position:absolute;left:50%;bottom:-64px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;width:auto;border-radius:999px}.orn i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.3);display:block}
+@media(max-width:560px){.side{display:none}}`,
+body:`<div class="st"><div class="w side"><span class="on">Photos</span><span>Souvenirs</span><span>Albums</span></div><div class="w main"><h2>Coucher de soleil</h2><p>Une fenêtre flotte dans votre salon, à hauteur des yeux.</p><div class="ph"></div><p>Pincez pour agrandir · Regardez pour sélectionner</p><div class="w orn"><i></i><i></i><i></i></div></div></div>`},
+
+{id:"lowpoly",fam:"depth",name:"Low poly",en:"Low Poly / Faceted Geometry",era:"2013 → aujourd'hui",
+desc:"Paysages et objets faits de triangles plats aux teintes voisines. Une 3D simplifiée, nette et légère.",
+use:"Jeux indé, héros de pages, cartes, illustrations tech",avoid:"Produits qui demandent du réalisme",
+keys:"low poly, faceted triangles, flat shaded polygons, geometric landscape, polygonal mountains, gradient facets, indie game art",
+colors:["#1B2845","#274060","#335C81","#65AFFF","#F2F5FF"],fonts:"Exo 2, Rajdhani",
+gf:"family=Exo+2:wght@400;800",
+css:`body{font-family:"Exo 2",sans-serif;background:linear-gradient(#0F1A30,#1B2845);color:#F2F5FF;min-height:100vh;position:relative;overflow:hidden;padding:28px}
+svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:66%}
+.c{position:relative;max-width:420px}h1{font-weight:800;font-size:clamp(34px,6vw,70px);line-height:.95;text-transform:uppercase;letter-spacing:.02em}
+p{margin:12px 0 18px;color:#B9C8E6;line-height:1.55;max-width:34ch}.b{display:inline-block;background:#65AFFF;color:#1B2845;font-weight:800;padding:10px 22px;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}`,
+body:`<svg viewBox="0 0 400 200" preserveAspectRatio="none"><polygon points="0,200 0,120 60,70 110,140" fill="#274060"/><polygon points="60,70 140,30 110,140" fill="#335C81"/><polygon points="140,30 200,110 110,140" fill="#2C4E70"/><polygon points="140,30 230,60 200,110" fill="#5089C6"/><polygon points="230,60 290,20 260,120" fill="#65AFFF"/><polygon points="230,60 260,120 200,110" fill="#3E6E9E"/><polygon points="290,20 400,90 260,120" fill="#4A80B8"/><polygon points="400,90 400,200 260,120" fill="#274060"/><polygon points="0,200 110,140 200,200" fill="#1F3455"/><polygon points="110,140 200,110 200,200" fill="#2A4466"/><polygon points="200,110 260,120 300,200 200,200" fill="#22395A"/><polygon points="260,120 400,200 300,200" fill="#1D3050"/><polygon points="290,20 302,34 279,36" fill="#F2F5FF"/><polygon points="140,30 153,46 127,44" fill="#F2F5FF"/></svg>
+<div class="c"><h1>Sommets<br>à facettes</h1><p>Des triangles plats, quelques teintes voisines, et la montagne apparaît.</p><span class="b">Explorer la carte</span></div>`},
+
+{id:"hardware",fam:"depth",name:"Hardware industriel",en:"Industrial Hardware UI / Dieter Rams-inspired",era:"Design industriel 1960 · revival 2018+",
+desc:"L'interface comme un appareil : plastique gris chaud, boutons physiques, molettes, LED, étiquettes en petites capitales et un seul accent orange.",
+use:"Apps audio, synthés, outils créatifs, objets connectés",avoid:"Contenus éditoriaux, public non technophile",
+keys:"industrial design UI, dieter rams inspired, hardware interface, physical knobs, LED indicator, warm grey plastic, orange accent, small caps labels, synthesizer",
+colors:["#D8D6D0","#EDEBE6","#2B2B2B","#FF5A1F","#9A978F"],fonts:"IBM Plex Mono, Inter Tight",
+gf:"family=IBM+Plex+Mono:wght@400;600&family=Inter+Tight:wght@500;700",
+css:`body{font-family:"Inter Tight",sans-serif;background:#BDBAB2;color:#2B2B2B;min-height:100vh;display:grid;place-items:center;padding:24px}
+.dv{background:linear-gradient(#EDEBE6,#D8D6D0);border-radius:18px;padding:20px;width:min(460px,100%);box-shadow:0 1px 0 #fff inset,0 18px 40px rgba(0,0,0,.25),0 2px 0 #9A978F;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lb{font:600 9px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#6A675F}
+.sc{grid-column:1/-1;background:#1E1F1C;color:#FF5A1F;border-radius:8px;padding:12px 14px;font:600 26px "IBM Plex Mono",monospace;box-shadow:inset 0 2px 6px #000;display:flex;justify-content:space-between;align-items:center}.sc small{font-size:10px;color:#8A8A80}
+.kn{display:grid;justify-items:center;gap:8px}.k{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#C9C6BE 60%,#A7A39A);box-shadow:0 6px 10px rgba(0,0,0,.25);position:relative}
+.k:after{content:"";position:absolute;width:4px;height:18px;background:#2B2B2B;left:35px;top:8px;border-radius:2px;transform-origin:2px 29px}.k.r:after{transform:rotate(110deg)}.k.l:after{transform:rotate(-60deg)}
+.bt{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bt span{background:#EDEBE6;border-radius:6px;padding:10px 0;text-align:center;font:600 10px "IBM Plex Mono",monospace;box-shadow:0 3px 0 #9A978F}
+.bt .on{background:#FF5A1F;color:#fff;box-shadow:0 3px 0 #B53A0C}.led{display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF5A1F;box-shadow:0 0 6px #FF5A1F;margin-right:8px;vertical-align:middle}`,
+body:`<div class="dv"><div class="sc"><span><span class="led"></span>124.0</span><small>BPM · PATTERN A3</small></div><div class="kn"><div class="k l"></div><span class="lb">Volume</span></div><div class="kn"><div class="k r"></div><span class="lb">Filtre</span></div><div class="bt"><span class="on">Lecture</span><span>Stop</span><span>Rec</span><span>Shift</span></div></div>`},
 
 /* ───────────── RÉTRO & NOSTALGIE ───────────── */
 {id:"artdeco",fam:"retro",name:"Art déco",en:"Art Deco / Gatsby",era:"1920–1935",
@@ -686,6 +939,85 @@ body:`<div class="c" style="width:180px;height:180px;background:#FF48B0;right:40
 <span class="tag">Zine n°07 · Tirage 200 ex.</span><div class="h"><h1>Encre<br>&amp; papier</h1><h1 class="p" aria-hidden="true">Encre<br>&amp; papier</h1></div>
 <p>Deux couleurs d'encre superposées, légèrement décalées, du grain partout : le charme de l'impression artisanale.</p>`},
 
+{id:"artnouveau",fam:"retro",name:"Art nouveau",en:"Art Nouveau / Jugendstil",era:"1890–1910",
+desc:"Lignes courbes inspirées des plantes, cadres en arche, tons sauge, or et crème, lettrage décoratif. L'affiche Belle Époque.",
+use:"Thé, parfum, vin, librairies, événements culturels",avoid:"Tech, interfaces denses",
+keys:"art nouveau, jugendstil, mucha-inspired poster, whiplash curves, floral ornament, arched frame, sage green gold cream, decorative lettering, belle epoque",
+colors:["#F3E9D2","#5B7553","#C49A45","#7A3E2E","#2E3B2A"],fonts:"Cinzel Decorative, Cormorant Garamond",
+gf:"family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Cinzel+Decorative:wght@700",
+css:`body{font-family:"Cormorant Garamond",serif;background:#2E3B2A;color:#2E3B2A;min-height:100vh;display:grid;place-items:center;padding:24px}
+.p{background:#F3E9D2;width:min(380px,100%);padding:22px;border-radius:180px 180px 10px 10px;border:3px solid #C49A45;box-shadow:0 0 0 8px #F3E9D2,0 0 0 10px #C49A45;text-align:center}
+.arch{height:170px;border-radius:150px 150px 0 0;background:radial-gradient(circle at 50% 72%,#E7C980 0 20%,transparent 21%),linear-gradient(#9DB58E,#5B7553);position:relative;overflow:hidden;border:2px solid #7A3E2E}
+svg{position:absolute;inset:0;width:100%;height:100%}
+h1{font-family:"Cinzel Decorative",serif;font-size:clamp(24px,4.2vw,34px);color:#7A3E2E;margin:14px 0 4px;letter-spacing:.04em}
+p{font-style:italic;font-size:18px}.d{font-size:13px;letter-spacing:.3em;text-transform:uppercase;margin-top:10px;color:#5B7553}`,
+body:`<div class="p"><div class="arch"><svg viewBox="0 0 200 170" fill="none" stroke="#2E3B2A" stroke-width="2"><path d="M10 170 C 30 120, 0 90, 40 60 S 70 20, 60 0"/><path d="M190 170 C 170 120, 200 90, 160 60 S 130 20, 140 0"/><path d="M40 60 q 14 -6 20 6 q -12 6 -20 -6z" fill="#C49A45"/><path d="M160 60 q -14 -6 -20 6 q 12 6 20 -6z" fill="#C49A45"/><path d="M25 115 q 16 -4 18 10 q -14 2 -18 -10z" fill="#9DB58E"/><path d="M175 115 q -16 -4 -18 10 q 14 2 18 -10z" fill="#9DB58E"/></svg></div>
+<h1>Maison des Thés</h1><p>Infusions, fleurs et douceurs d'antan</p><div class="d">Paris · 1900</div></div>`},
+
+{id:"constructiv",fam:"retro",name:"Constructivisme",en:"Russian Constructivism / Avant-garde Poster",era:"1917–1935",
+desc:"Diagonales dynamiques, rouge et noir sur papier crème, typographie condensée, géométrie et photomontage. L'affiche d'avant-garde.",
+use:"Affiches, expositions, campagnes militantes, culture",avoid:"Marques qui veulent paraître douces ou neutres",
+keys:"russian constructivism, avant-garde poster, diagonal composition, red and black on cream, condensed sans serif, photomontage, rodchenko lissitzky inspired, bold geometry",
+colors:["#EFE6D2","#C8102E","#111111","#8C8C7A"],fonts:"Oswald, Russo One, Bebas Neue",
+gf:"family=Oswald:wght@500;700",
+css:`body{font-family:Oswald,sans-serif;background:#EFE6D2;color:#111;min-height:100vh;position:relative;overflow:hidden;padding:24px}
+.d1{position:absolute;width:160%;height:110px;background:#C8102E;left:-30%;top:50%;transform:rotate(-22deg)}
+.d2{position:absolute;width:160%;height:26px;background:#111;left:-30%;top:72%;transform:rotate(-22deg)}
+.ci{position:absolute;right:8%;top:8%;width:180px;height:180px;border-radius:50%;background:#111}
+.ci:after{content:"";position:absolute;inset:30%;border-radius:50%;background:#C8102E}
+h1{position:relative;font-weight:700;font-size:clamp(52px,10vw,120px);line-height:.85;text-transform:uppercase;transform:rotate(-8deg);transform-origin:left;margin-top:10px}
+h1 span{color:#C8102E}
+.t{position:absolute;left:24px;bottom:24px;font-weight:500;font-size:14px;letter-spacing:.2em;text-transform:uppercase;background:#111;color:#EFE6D2;padding:8px 14px}`,
+body:`<div class="ci"></div><div class="d1"></div><div class="d2"></div><h1>Tout<br><span>construire</span></h1><div class="t">Exposition · Salle 3 · 1925</div>`},
+
+{id:"midcentury",fam:"retro",name:"Mid-century moderne",en:"Mid-century Modern / Atomic Age",era:"1945–1965",
+desc:"Formes en haricot, étoiles en éclat, moutarde, sarcelle et orange brûlé, écriture script élégante. L'optimisme des années 50.",
+use:"Mobilier, déco, cafés, voyages, packaging rétro",avoid:"Produits tech modernes",
+keys:"mid-century modern, atomic age, starburst, boomerang and kidney shapes, mustard teal burnt orange, retro script, 1950s print",
+colors:["#F2E8D5","#E1A836","#1F7A7A","#D2572B","#2D2A26"],fonts:"Yellowtail, Josefin Sans, Futura",
+gf:"family=Yellowtail&family=Josefin+Sans:wght@400;700",
+css:`body{font-family:"Josefin Sans",sans-serif;background:#F2E8D5;color:#2D2A26;min-height:100vh;padding:30px;position:relative;overflow:hidden}
+.k{position:absolute;right:-30px;top:30px;width:280px;height:180px;background:#1F7A7A;border-radius:60% 40% 55% 45%/60% 50% 50% 40%}
+.k2{position:absolute;right:80px;bottom:-40px;width:220px;height:140px;background:#E1A836;border-radius:45% 55% 40% 60%/55% 45% 55% 45%}
+.st{position:absolute;color:#D2572B;font-size:44px;line-height:1}
+.c{position:relative;max-width:420px}
+h1{font-family:Yellowtail,cursive;font-weight:400;font-size:clamp(48px,8vw,90px);color:#D2572B;line-height:1}
+h2{font-weight:700;letter-spacing:.3em;text-transform:uppercase;font-size:14px;margin:6px 0 14px}
+p{line-height:1.6;max-width:32ch}.b{display:inline-block;margin-top:18px;border:2px solid #2D2A26;padding:10px 20px;text-transform:uppercase;letter-spacing:.2em;font-size:12px;font-weight:700;border-radius:999px}`,
+body:`<div class="k"></div><div class="k2"></div><span class="st" style="right:150px;top:150px">✷</span><span class="st" style="right:40px;bottom:120px;color:#2D2A26;font-size:30px">✦</span>
+<div class="c"><h1>Atomique</h1><h2>Mobilier · Depuis 1956</h2><p>Courbes en haricot, étoiles en éclat et couleurs moutarde : le design optimiste de l'après-guerre.</p><span class="b">Le catalogue</span></div>`},
+
+{id:"seventies",fam:"retro",name:"Années 70 groovy",en:"70s Groovy / Psychedelic Retro",era:"1966–1979",
+desc:"Arcs-en-ciel arrondis orange, marron et moutarde, typo grasse et gourmande, ombres empilées. Chaleureux et un peu psychédélique.",
+use:"Musique, festivals, cafés, mode vintage, packaging",avoid:"Contextes professionnels sobres",
+keys:"70s retro, groovy, psychedelic, rounded rainbow arcs, cooper black style, orange brown mustard, stacked text shadow, hippie",
+colors:["#F6E7C8","#E2711D","#A44200","#F2B134","#5B3A29"],fonts:"Shrikhand, Cooper Black, Recoleta",
+gf:"family=Shrikhand&family=DM+Sans:wght@500",
+css:`body{font-family:"DM Sans",sans-serif;background:#F6E7C8;color:#5B3A29;min-height:100vh;position:relative;overflow:hidden;padding:28px}
+.rb{position:absolute;right:-90px;bottom:-90px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,#F6E7C8 0 30%,#F2B134 30% 45%,#E2711D 45% 60%,#A44200 60% 75%,#5B3A29 75%)}
+h1{position:relative;font-family:Shrikhand,cursive;font-weight:400;font-size:clamp(46px,8vw,96px);line-height:.95;color:#E2711D;text-shadow:3px 3px 0 #A44200,6px 6px 0 #5B3A29}
+p{position:relative;margin:18px 0 20px;max-width:32ch;line-height:1.6;font-size:15px}
+.b{position:relative;display:inline-block;background:#5B3A29;color:#F6E7C8;padding:12px 24px;border-radius:999px}`,
+body:`<div class="rb"></div><h1>Bonnes<br>vibrations</h1><p>Rondeurs, arcs-en-ciel orange et marron, typo gourmande : le soleil des années 70.</p><span class="b">Écouter le vinyle</span>`},
+
+{id:"web1",fam:"retro",name:"Web 1.0",en:"Web 1.0 / GeoCities / Early Internet",era:"1994–2001",
+desc:"Fond étoilé, Comic Sans, texte qui défile, panneau « en construction », compteur de visites et livre d'or. Le web amateur des débuts.",
+use:"Pages perso ironiques, événements rétro, easter eggs",avoid:"Tout ce qui doit être pris au sérieux",
+keys:"web 1.0, geocities aesthetic, starry tiled background, comic sans, marquee text, under construction sign, hit counter, guestbook, rainbow divider",
+colors:["#000033","#FFFF00","#00FF00","#FF00FF","#00FFFF"],fonts:"Comic Sans MS, Times New Roman, Courier New",
+gf:"family=Comic+Neue:wght@400;700",
+css:`body{font-family:"Comic Sans MS","Comic Sans","Comic Neue",cursive;background:#000033;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffff99 1px,transparent 1.5px);background-size:40px 40px,70px 70px;background-position:0 0,20px 30px;color:#fff;min-height:100vh;padding:16px;text-align:center}
+h1{font-size:clamp(26px,5vw,44px);color:#FFFF00;text-shadow:2px 2px #FF00FF}
+.mq{overflow:hidden;white-space:nowrap;background:#000;border:2px ridge #C0C0C0;margin:10px auto;max-width:560px;color:#00FF00;font-family:"Courier New",monospace}
+.mq span{display:inline-block;padding-left:100%;animation:m 12s linear infinite}@keyframes m{to{transform:translateX(-100%)}}
+.hr{height:6px;max-width:560px;margin:12px auto;background:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,magenta)}
+.uc{display:inline-block;background:repeating-linear-gradient(45deg,#FFD800 0 12px,#000 12px 24px);color:#000;padding:6px;margin:6px}.uc b{background:#FFD800;padding:4px 10px;display:block}
+a{color:#00FFFF}p{margin:8px 0}.cn{font-family:"Courier New",monospace;background:#000;color:#0F0;border:2px inset #888;padding:2px 6px;letter-spacing:3px}
+.bl{color:#FF00FF;font-weight:bold;animation:b 1s steps(1) infinite}@keyframes b{50%{visibility:hidden}}@media(prefers-reduced-motion:reduce){.mq span,.bl{animation:none}}`,
+body:`<h1>~*~ Bienvenue sur ma page perso ~*~</h1><div class="mq"><span>★ Merci de votre visite ! ★ N'oubliez pas de signer mon livre d'or ★ Meilleur affichage en 800×600 ★</span></div>
+<div class="hr"></div><div class="uc"><b>🚧 PAGE EN CONSTRUCTION 🚧</b></div><p class="bl">NOUVEAU !!!</p>
+<p><a href="#">Mes liens</a> | <a href="#">Ma photo</a> | <a href="#">Livre d'or</a></p><div class="hr"></div><p>Vous êtes le visiteur n° <span class="cn">004217</span></p>`},
+
 /* ───────────── ORGANIQUE & ATMOSPHÈRE ───────────── */
 {id:"aurora",fam:"org",name:"Aurora UI",en:"Aurora UI / Mesh Gradient",era:"2020 → aujourd'hui",
 desc:"Grandes taches de couleur floues qui se fondent comme une aurore boréale, souvent sur fond sombre, animées lentement.",
@@ -781,7 +1113,68 @@ css:`body{font-family:Nunito,sans-serif;background:#fff;color:#3C3C3C;padding:24
 .o{border:2px solid #E5E5E5;border-bottom-width:5px;border-radius:16px;padding:14px 16px;font-weight:800;font-size:17px}.o.s{border-color:#8CC8FA;background:#E6F3FE;color:#1E7FD0}
 .cta{background:#3DBE4B;color:#fff;text-transform:uppercase;letter-spacing:.06em;font-weight:900;text-align:center;padding:14px;border-radius:16px;box-shadow:0 5px 0 #2C9A38;margin-top:6px}`,
 body:`<div class="w"><div class="top"><span class="x">✕</span><div class="pr"><i></i></div><span class="fi">★ 12</span></div><h2>Comment dit-on « pomme » en anglais ?</h2>
-<div class="o s">Apple</div><div class="o">Pear</div><div class="o">Banana</div><div class="cta">Vérifier</div></div>`}
+<div class="o s">Apple</div><div class="o">Pear</div><div class="o">Banana</div><div class="cta">Vérifier</div></div>`},
+
+{id:"grain",fam:"org",name:"Dégradé granuleux",en:"Grainy Gradient / Noise Texture",era:"2021 → aujourd'hui",
+desc:"Dégradés doux et chauds recouverts d'un grain photographique fin. Plus tactile et moins numérique qu'un dégradé lisse.",
+use:"Landing pages, marques de créateurs, couvertures, posters",avoid:"Petites icônes, écrans où le bruit gêne la lecture",
+keys:"grainy gradient, noise texture overlay, film grain, soft warm gradient, svg feTurbulence, tactile, editorial serif",
+colors:["#FF8A5B","#FFD3B5","#9B5DE5","#2A1E3B","#FFF4EC"],fonts:"Instrument Serif, Inter",
+gf:"family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500",
+css:`body{font-family:Inter,sans-serif;min-height:100vh;color:#FFF4EC;background:radial-gradient(ellipse at 20% 20%,#FFD3B5,transparent 50%),radial-gradient(ellipse at 80% 30%,#FF8A5B,transparent 55%),radial-gradient(ellipse at 50% 100%,#9B5DE5,transparent 60%),#2A1E3B;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.n{position:fixed;inset:0;width:100%;height:100%;opacity:.45;mix-blend-mode:overlay;pointer-events:none}
+h1{position:relative;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(46px,8.5vw,108px);line-height:.92;letter-spacing:-.02em}
+p{position:relative;max-width:38ch;margin:16px 0 0;line-height:1.6;font-size:15px}`,
+body:`<svg class="n"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+<h1>Un peu de<br><em>grain</em> dans la lumière.</h1><p>Un dégradé chaud, puis une fine couche de bruit par-dessus. Le numérique prend la texture du papier photo.</p>`},
+
+{id:"aquarelle",fam:"org",name:"Aquarelle",en:"Watercolor / Painterly",era:"Intemporel · web 2019+",
+desc:"Taches de couleur diluées aux bords irréguliers, papier clair, serif délicate et script. Doux, artisanal, poétique.",
+use:"Mariages, papeterie, fleuristes, livres jeunesse, bien-être",avoid:"Interfaces techniques ou très structurées",
+keys:"watercolor, painterly washes, soft bleeding edges, textured paper, pastel pigments, delicate serif, script lettering, hand-painted",
+colors:["#FBF8F3","#9EC1CF","#F4B6C2","#C3D9A5","#4A4458"],fonts:"Dancing Script, Cormorant Garamond",
+gf:"family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Dancing+Script:wght@600",
+css:`body{font-family:"Cormorant Garamond",serif;background:#FBF8F3;color:#4A4458;min-height:100vh;display:grid;place-items:center;text-align:center;padding:28px;position:relative;overflow:hidden}
+.wa{position:absolute;border-radius:50%;filter:url(#w) blur(3px);opacity:.7;mix-blend-mode:multiply}
+.c{position:relative}h1{font-family:"Dancing Script",cursive;font-weight:600;font-size:clamp(46px,8vw,92px);line-height:1}
+p{font-style:italic;font-size:20px;margin:10px 0 18px}.d{letter-spacing:.35em;text-transform:uppercase;font-size:13px}`,
+body:`<svg width="0" height="0" style="position:absolute"><filter id="w"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="60"/></filter></svg>
+<div class="wa" style="width:320px;height:280px;background:#9EC1CF;left:-60px;top:-40px"></div><div class="wa" style="width:300px;height:260px;background:#F4B6C2;right:-50px;bottom:-30px"></div><div class="wa" style="width:200px;height:180px;background:#C3D9A5;right:12%;top:8%"></div>
+<div class="c"><h1>Claire &amp; Hugo</h1><p>se marient au bord du lac</p><div class="d">12 · 06 · 2027</div></div>`},
+
+{id:"solarpunk",fam:"org",name:"Solarpunk",en:"Solarpunk / Eco-futurism",era:"2014 → aujourd'hui",
+desc:"Un futur optimiste où technologie et nature cohabitent : verts vifs, jaune soleil, architecture arrondie, feuilles et panneaux solaires.",
+use:"Énergie, climat, urbanisme, coopératives, éducation",avoid:"Luxe sombre, finance traditionnelle",
+keys:"solarpunk, eco-futurism, optimistic future, lush green and sun yellow, rounded architecture, leaves and solar panels, hopeful tech",
+colors:["#F4F9E9","#2D6A4F","#95D5B2","#FFC300","#1B4332"],fonts:"Bricolage Grotesque, Fraunces",
+gf:"family=Bricolage+Grotesque:wght@500;800",
+css:`body{font-family:"Bricolage Grotesque",sans-serif;background:#F4F9E9;color:#1B4332;min-height:100vh;padding:26px;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+.e{display:inline-flex;gap:8px;align-items:center;background:#95D5B2;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:500}
+h1{font-weight:800;font-size:clamp(34px,6vw,70px);line-height:.95;letter-spacing:-.03em;margin:14px 0}h1 span{color:#2D6A4F}
+p{line-height:1.6;max-width:36ch}.s{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}.s div{background:#fff;border-radius:18px;padding:12px 16px;border:2px solid #95D5B2;font-size:13px}.s b{display:block;font-size:22px;font-weight:800}
+.sc{aspect-ratio:1;width:100%;max-width:380px;border-radius:50% 50% 24px 24px;background:linear-gradient(#FFE8A3,#F4F9E9 60%);position:relative;overflow:hidden;border:3px solid #1B4332;margin:auto}
+.sun{position:absolute;width:80px;height:80px;border-radius:50%;background:#FFC300;left:50%;top:14%;transform:translateX(-50%);box-shadow:0 0 0 14px rgba(255,195,0,.25)}
+.tw{position:absolute;bottom:0;left:24%;width:52%;height:52%;background:#2D6A4F;border-radius:40px 40px 0 0}
+.tw:before{content:"";position:absolute;left:12%;right:12%;top:10%;height:18%;background:repeating-linear-gradient(90deg,#1B4332 0 10px,#7FB3FF 10px 12px);transform:skewY(-6deg)}
+.lf{position:absolute;width:70px;height:40px;background:#95D5B2;border-radius:0 100% 0 100%;border:2px solid #1B4332}
+@media(max-width:560px){body{grid-template-columns:1fr}.sc{max-width:200px}}`,
+body:`<div><span class="e">☀ Coopérative citoyenne</span><h1>Un futur <span>qui pousse</span>.</h1><p>Toits solaires, jardins verticaux et quartiers partagés. La technologie au service du vivant.</p><div class="s"><div><b>2,4 MW</b>produits</div><div><b>18 000</b>arbres plantés</div></div></div>
+<div class="sc"><div class="sun"></div><div class="tw"></div><div class="lf" style="left:10%;bottom:30%;transform:rotate(-20deg)"></div><div class="lf" style="right:8%;bottom:44%;transform:rotate(30deg)"></div><div class="lf" style="right:20%;bottom:10%"></div></div>`},
+
+{id:"darkacad",fam:"org",name:"Dark academia",en:"Dark Academia / Old Library",era:"2015 → aujourd'hui · inspiré XIXᵉ",
+desc:"Bois sombre, papier jauni, serif classique, lettrine et ornements. L'ambiance d'une vieille bibliothèque à la bougie.",
+use:"Librairies, clubs de lecture, écrivains, jeux narratifs",avoid:"Produits joyeux ou énergiques",
+keys:"dark academia, old library, aged parchment, deep brown and burgundy, classic serif, drop cap, ornamental fleuron, candlelight, literary",
+colors:["#1E1612","#3B2A20","#E8DCC0","#7B2D26","#B08B4F"],fonts:"IM Fell English, EB Garamond",
+gf:"family=EB+Garamond:ital,wght@0,400;1,400&family=IM+Fell+English:ital@0;1",
+css:`body{font-family:"EB Garamond",serif;background:#1E1612;background-image:radial-gradient(ellipse at 70% 20%,rgba(255,190,110,.18),transparent 50%);color:#E8DCC0;min-height:100vh;padding:28px;display:grid;place-items:center}
+.pg{background:linear-gradient(#E8DCC0,#D8C7A0);color:#2B1F18;padding:30px 28px;max-width:470px;box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 0 60px rgba(120,80,30,.35)}
+.ch{font-family:"IM Fell English",serif;font-style:italic;color:#7B2D26;font-size:14px;text-align:center;letter-spacing:.1em}
+h1{font-family:"IM Fell English",serif;font-weight:400;font-size:clamp(30px,5vw,44px);text-align:center;line-height:1.05;margin:6px 0}
+.or{text-align:center;color:#B08B4F;font-size:18px;letter-spacing:.6em;margin:8px 0}
+p{font-size:16px;line-height:1.65;text-align:justify}p:first-letter{float:left;font-family:"IM Fell English",serif;font-size:58px;line-height:.8;padding:4px 8px 0 0;color:#7B2D26}
+.sg{text-align:right;font-style:italic;margin-top:12px;font-size:14px}`,
+body:`<div class="pg"><div class="ch">Chapitre premier</div><h1>La bibliothèque<br>de minuit</h1><div class="or">❦ ❦ ❦</div><p>Les rayonnages montaient jusqu'au plafond, et l'odeur du vieux papier se mêlait à celle de la cire. Quelqu'un avait laissé un livre ouvert, à la page d'une lettre jamais envoyée.</p><div class="sg">— Extrait du registre, 1887</div></div>`}
 ];
 
 /* ───── rendu ───── */
@@ -824,7 +1217,7 @@ function card(s){
     <dl><dt>Idéal pour</dt><dd>${esc(s.use)}</dd><dt>À éviter</dt><dd>${esc(s.avoid)}</dd><dt>Polices</dt><dd>${esc(s.fonts)}</dd></dl>
     <div class="sw">${s.colors.map(c=>`<button style="background:${c}" data-hex="${c}" title="${c} · cliquer pour copier" aria-label="Copier ${c}"></button>`).join("")}</div>
     <div class="keys">${esc(s.keys)}</div>
-    <div class="acts"><button class="btn pri" data-open="${s.id}">Plein écran</button><button class="btn" data-copy="${s.id}">Copier le HTML</button><button class="btn" data-keys="${s.id}">Copier les mots-clés</button></div>
+    <div class="acts"><button class="btn pri" data-open="${s.id}">Plein écran</button><button class="btn" data-prompt="${s.id}">Prompt</button><button class="btn" data-copy="${s.id}">Copier le HTML</button><button class="btn" data-keys="${s.id}">Copier les mots-clés</button></div>
   </div></article>`;
 }
 
@@ -839,8 +1232,38 @@ function render(){
   }
   $("#list").innerHTML=html||`<p class="empty">Aucun style ne correspond à « ${esc(query)} ».</p>`;
   document.querySelectorAll("iframe[data-id]").forEach(f=>{f.srcdoc=doc(S.find(s=>s.id===f.dataset.id))});
+  reveal();
 }
 
+const famName = id => (FAMS.find(f=>f[0]===id)||[])[1]||"";
+function promptFor(s){
+  return `Crée une page web dans le style « ${s.name} » (${s.en}).
+
+Le style : ${s.desc}
+Famille : ${famName(s.fam)} · Époque / origine : ${s.era}
+
+Direction artistique à respecter :
+- Palette : ${s.colors.join(", ")}. Utilise ces couleurs exactes, sans en ajouter d'autres sauf des nuances proches.
+- Typographies : ${s.fonts}. Charge-les depuis Google Fonts quand elles y sont, sinon prends l'équivalent le plus proche.
+- Références visuelles (mots-clés) : ${s.keys}.
+- Pousse le style franchement : on doit le reconnaître au premier coup d'œil, sans le mélanger avec un autre.
+
+Ce style convient bien à : ${s.use}.
+Il convient moins à : ${s.avoid}. Si mon sujet s'en approche, adapte-le sans perdre l'identité du style.
+
+Contraintes techniques :
+- Un seul fichier HTML autonome, CSS dans une balise <style>, sans framework ni image externe (formes en CSS ou SVG inline).
+- Responsive, du mobile (390 px) au bureau.
+- Contenu réaliste en français, pas de lorem ipsum.
+- Accessible : contraste lisible, et animations coupées avec prefers-reduced-motion.
+
+Sujet de la page : [décris ici ton projet, par exemple « la page d'accueil d'une boulangerie de quartier »]`;
+}
+const pdlg=$("#pdlg");let pcur=null;
+function openP(id){
+  pcur=S.find(s=>s.id===id);$("#pT").textContent="Prompt · "+pcur.name;$("#pTxt").textContent=promptFor(pcur);
+  if(pdlg.showModal)pdlg.showModal();else pdlg.setAttribute("open","");
+}
 const dlg=$("#dlg");let cur=null;
 function openS(id){
   cur=S.find(s=>s.id===id);$("#dlgT").textContent=cur.name;$("#dlgF").srcdoc=doc(cur);
@@ -854,15 +1277,40 @@ document.addEventListener("click",e=>{
   if(t.dataset.f){fam=t.dataset.f;chips();render();return}
   if(t.dataset.open){openS(t.dataset.open);return}
   if(t.dataset.copy){copy(doc(S.find(s=>s.id===t.dataset.copy)),"HTML copié");return}
+  if(t.dataset.prompt){openP(t.dataset.prompt);return}
   if(t.dataset.keys){copy(S.find(s=>s.id===t.dataset.keys).keys,"Mots-clés copiés");return}
   if(t.dataset.hex){copy(t.dataset.hex,t.dataset.hex+" copié");return}
   if(t.dataset.w){setW(t.dataset.w);return}
 });
 $("#dlgClose").onclick=()=>dlg.close();
+$("#dlgPrompt").onclick=()=>cur&&openP(cur.id);
+$("#pClose").onclick=()=>pdlg.close();
+$("#pCopy").onclick=()=>pcur&&copy(promptFor(pcur),"Prompt copié");
+pdlg.addEventListener("click",e=>{if(e.target===pdlg)pdlg.close()});
 $("#dlgCopy").onclick=()=>cur&&copy(doc(cur),"HTML copié");
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 $("#q").addEventListener("input",e=>{query=e.target.value;render()});
 
-$("#n").textContent=S.length;
+/* ───── animations ───── */
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>{
+  let i=0;
+  for(const e of es){if(!e.isIntersecting)continue;const el=e.target;
+    el.style.setProperty("--d",Math.min(i++,8)*70+"ms");el.classList.add("in");io.unobserve(el);
+    setTimeout(()=>el.style.removeProperty("--d"),1400);}
+},{rootMargin:"0px 0px -6% 0px",threshold:.06}):null;
+if(io&&!RM.matches)document.documentElement.classList.add("js-anim");
+function reveal(){document.querySelectorAll(".card:not(.in),.fam-h:not(.in)").forEach(el=>{if(io&&!RM.matches)io.observe(el);else el.classList.add("in")})}
+function countUp(el,to){
+  if(RM.matches){el.textContent=to;return}
+  el.textContent="0";
+  setTimeout(()=>{const t0=performance.now(),D=1200;
+    (function f(t){const p=Math.min((t-t0)/D,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)},250);
+}
+const bar=$(".bar");
+const onScroll=()=>bar.classList.toggle("stuck",scrollY>0&&bar.getBoundingClientRect().top<=1);
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+countUp($("#n"),S.length);
 chips();render();
 </script>
